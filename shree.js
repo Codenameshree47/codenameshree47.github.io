@@ -13,10 +13,27 @@
 
   function cfg(){ try { return JSON.parse(get('ol.cfg') || '{}') || {}; } catch (e) { return {}; } }
   function saveCfg(c){ set('ol.cfg', JSON.stringify(c)); }
+  // "Every time I open": unlocked only for this app session (cleared when the app/tab is closed),
+  // and locks again after 30 s in the background.
+  var GRACE = 30000;
+  function ss(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function onOpen(){ return get('shree.lockDays') === 'open'; }
+  function wipePin(){ var c = cfg(); if (c.pin){ c.pin = ''; saveCfg(c); } }
+  if (onOpen() && !ss('shree.s')) wipePin();          // fresh launch → PIN needed
+  function markOpen(){ ss('shree.s', '1'); }
   function isLocked(){
     var c = cfg(), until = Number(get('shree.until') || 0);
     return !c.url || !c.pin || (until > 0 && Date.now() > until);
   }
+  document.addEventListener('visibilitychange', function(){
+    if (!onOpen()) return;
+    if (document.hidden){ ss('shree.hid', String(Date.now())); return; }
+    var t = Number(ss('shree.hid') || 0); ss('shree.hid', null);
+    if (t && Date.now() - t > GRACE && cfg().pin){
+      wipePin(); ss('shree.s', null);
+      if (d.hasAttribute('data-hub')) location.replace(HOME); else lock();
+    }
+  });
   // app pages: go to the lock screen first if locked
   if (!d.hasAttribute('data-hub') && isLocked()) {
     location.replace(HOME + '?next=' + encodeURIComponent(location.pathname + location.search));
@@ -56,6 +73,6 @@
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', function(){ document.dispatchEvent(new Event('shree:theme')); });
 
-  window.Shree = { home: HOME, cfg: cfg, saveCfg: saveCfg, isLocked: isLocked, api: api, lock: lock,
+  window.Shree = { home: HOME, markOpen: markOpen, cfg: cfg, saveCfg: saveCfg, isLocked: isLocked, api: api, lock: lock,
     isDark: isDark, setTheme: setTheme, setAccent: setAccent, get: get, set: set };
 })();

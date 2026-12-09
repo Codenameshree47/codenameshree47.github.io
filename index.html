@@ -89,7 +89,18 @@ h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-t
 .tile.soon .ticon{background:var(--bg2);color:var(--muted);box-shadow:none}
 .tile.soon .ticon::after{display:none}
 
-/* settings */
+/* settings (collapsed by default) */
+.setbox{margin-top:26px}
+.setbox summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.setbox summary::-webkit-details-marker{display:none}
+.sgear{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--ink2);flex:none}
+.stitle{flex:1;font-weight:700;font-size:15px}
+.stitle small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.chev{color:var(--muted);transition:transform .2s;display:grid}
+.setbox[open] .chev{transform:rotate(180deg)}
+.setbox[open] summary{border-radius:20px 20px 20px 20px;margin-bottom:10px}
+.setbox .group{animation:sdrop .2s ease}
+@keyframes sdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .group{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}
 .srow:first-child{border-top:0}
@@ -140,16 +151,18 @@ h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-t
   <h2>Your apps</h2>
   <div class="tiles" id="tiles"></div>
 
-  <h2>Settings</h2>
+  <details class="setbox" id="setBox">
+  <summary><span class="sgear"></span><span class="stitle">Settings<small>Auto-lock, theme, name, PIN</small></span><span class="chev"></span></summary>
   <div class="group">
-    <div class="srow"><span>Auto-lock<small>Ask for the PIN again after</small></span>
-      <select id="sLock"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="0">Never</option></select></div>
+    <div class="srow"><span>Auto-lock<small>When to ask for the PIN</small></span>
+      <select id="sLock"><option value="open">Every time I open</option><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="0">Never</option></select></div>
     <div class="srow"><span>Theme</span><div class="seg" id="sTheme"></div></div>
     <div class="srow"><span>Colour</span><div class="seg" id="sAccent"></div></div>
     <div class="srow"><span>Your name<small>Shown in the greeting</small></span><input id="sName" placeholder="Name"></div>
     <div class="srow"><span>PIN<small>Change the unlock PIN for all apps</small></span><button class="sbtn" id="sPin">Change</button></div>
     <div class="srow"><span>Connection<small id="sUrlTxt">Google Sheet backend</small></span><button class="sbtn" id="sUrl">Edit</button></div>
   </div>
+  </details>
   <div class="foot">Shree Apps · data stays in your Google Sheet</div>
 </main>
 <div id="toast"></div>
@@ -167,6 +180,8 @@ const ICO = {
   cards:'<rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 8h5M11 12h5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
   sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
 };
 const ico = (n, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
@@ -222,8 +237,9 @@ $('lForm').onsubmit = async ev => {
   try{
     await Shree.api('ping', {}, 15000, { url, pin });
     Object.assign(c, { url, pin }); Shree.saveCfg(c);
-    const days = Number(Shree.get('shree.lockDays') ?? 7);
+    const ld = Shree.get('shree.lockDays') ?? '7', days = Number(ld) || 0;
     Shree.set('shree.until', days ? String(Date.now() + days * 864e5) : '0');
+    Shree.markOpen();
     $('lPin').value = '';
     const next = new URLSearchParams(location.search).get('next');
     if (next && next.startsWith(Shree.home) && next !== Shree.home) { location.replace(next); return; }
@@ -254,7 +270,11 @@ function renderTiles(){
 function renderSettings(){
   const days = Shree.get('shree.lockDays') ?? '7';
   $('sLock').value = days;
-  $('sLock').onchange = e => { const d = Number(e.target.value); Shree.set('shree.lockDays', String(d)); Shree.set('shree.until', d ? String(Date.now() + d * 864e5) : '0'); toast(d ? `Locks after ${d} day${d > 1 ? 's' : ''}` : 'Auto-lock off'); };
+  $('sLock').onchange = e => {
+    const v = e.target.value, d = Number(v) || 0;
+    Shree.set('shree.lockDays', v); Shree.set('shree.until', d ? String(Date.now() + d * 864e5) : '0'); Shree.markOpen();
+    toast(v === 'open' ? 'PIN asked every time you open the app' : d ? `Locks after ${d} day${d > 1 ? 's' : ''}` : 'Auto-lock off');
+  };
   const theme = document.documentElement.getAttribute('data-theme') || 'system';
   $('sTheme').innerHTML = ['system','light','dark'].map(t => `<button data-t="${t}" class="${t === theme ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
   $('sTheme').querySelectorAll('button').forEach(b => b.onclick = () => { Shree.setTheme(b.dataset.t); renderSettings(); });
@@ -284,6 +304,8 @@ function paintTheme(){
 document.addEventListener('shree:theme', () => { if (!$('homeView').classList.contains('hide')) paintTheme(); });
 $('themeBtn').onclick = () => { Shree.setTheme(Shree.isDark() ? 'light' : 'dark'); renderSettings(); };
 $('lockBtn').innerHTML = ico('lock', 19);
+document.querySelector('#setBox .sgear').innerHTML = ico('gear', 19);
+document.querySelector('#setBox .chev').innerHTML = ico('chev', 20, 2.4);
 $('lockBtn').onclick = () => { const c = Shree.cfg(); c.pin = ''; Shree.saveCfg(c); showLock(); };
 
 /* refresh workout / cards numbers in the background */
