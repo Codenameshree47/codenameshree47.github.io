@@ -55,6 +55,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .lfield.pin input{text-align:center;font-size:24px;letter-spacing:6px}
 .lbtn{height:56px;border-radius:18px;background:#fff;color:var(--g3);font-weight:800;font-size:16px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
 .lbtn:disabled{opacity:.7}
+.lface{height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700;font-size:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lface:active{transform:scale(.97)}
 .lerr{min-height:20px;text-align:center;font-size:13.5px;font-weight:600;color:#ffd5d2}
 .lfoot{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);font-size:12px;opacity:.65}
 .shake{animation:shake .4s}
@@ -129,6 +131,7 @@ h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-t
     <label class="lfield hide" id="urlField"><input id="lUrl" placeholder="Web app URL (…/exec)" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="lfield pin"><input id="lPin" type="password" placeholder="PIN" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
     <button class="lbtn" id="lGo" type="submit">Unlock</button>
+    <button class="lface hide" id="lFace" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.4 1.1 3.6 1.1 5 0"/></svg>Unlock with Face ID</button>
     <div class="lerr" id="lErr"></div>
   </form>
   <div class="lfoot">Your data stays in your own Google Sheet</div>
@@ -159,6 +162,7 @@ h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-t
     <div class="srow"><span>Theme</span><div class="seg" id="sTheme"></div></div>
     <div class="srow"><span>Colour</span><div class="seg" id="sAccent"></div></div>
     <div class="srow"><span>Your name<small>Shown in the greeting</small></span><input id="sName" placeholder="Name"></div>
+    <div class="srow hide" id="sFaceRow"><span>Face ID<small id="sFaceTxt">Unlock with your face</small></span><button class="sbtn" id="sFace">Turn on</button></div>
     <div class="srow"><span>PIN<small>Change the unlock PIN for all apps</small></span><button class="sbtn" id="sPin">Change</button></div>
     <div class="srow"><span>Connection<small id="sUrlTxt">Google Sheet backend</small></span><button class="sbtn" id="sUrl">Edit</button></div>
   </div>
@@ -214,7 +218,7 @@ function statCards(){
 }
 
 /* ---------- views ---------- */
-function showLock(){
+function showLock(auto){
   const c = Shree.cfg();
   $('homeView').classList.add('hide'); $('lockView').classList.remove('hide');
   const first = !c.url;
@@ -224,8 +228,17 @@ function showLock(){
   $('lGo').textContent = first ? 'Connect' : 'Unlock';
   $('lUrl').value = c.url || '';
   document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--h2').trim());
-  setTimeout(() => (first ? $('lUrl') : $('lPin')).focus(), 200);
+  const face = !first && Shree.faceOn();
+  $('lFace').classList.toggle('hide', !face);
+  if (face && auto) setTimeout(faceGo, 250);          // ask for Face ID straight away when the app opens
+  else if (!face) setTimeout(() => (first ? $('lUrl') : $('lPin')).focus(), 200);
 }
+async function faceGo(){
+  $('lErr').textContent = '';
+  try { await Shree.faceUnlock(); unlocked(Shree.cfg().url, Shree.cfg().pin); }
+  catch (e) { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') $('lErr').textContent = 'Face ID failed — use your PIN'; $('lPin').focus(); }
+}
+$('lFace').onclick = faceGo;
 $('lForm').onsubmit = async ev => {
   ev.preventDefault();
   const c = Shree.cfg();
@@ -233,22 +246,28 @@ $('lForm').onsubmit = async ev => {
   const pin = $('lPin').value.trim();
   if (!url || !/^https:\/\//.test(url)){ return fail('Paste the Web app URL (starts with https://)'); }
   if (!pin) return fail('Enter your PIN');
-  $('lGo').disabled = true; $('lErr').textContent = '';
+  $('lErr').textContent = '';
+  if (c.url && url === c.url && await Shree.pinMatches(pin)) return unlocked(url, pin);   // instant: checked on this phone
+  $('lGo').disabled = true;
   try{
-    await Shree.api('ping', {}, 15000, { url, pin });
-    Object.assign(c, { url, pin }); Shree.saveCfg(c);
-    const ld = Shree.get('shree.lockDays') ?? '7', days = Number(ld) || 0;
-    Shree.set('shree.until', days ? String(Date.now() + days * 864e5) : '0');
-    Shree.markOpen();
-    $('lPin').value = '';
-    const next = new URLSearchParams(location.search).get('next');
-    if (next && next.startsWith(Shree.home) && next !== Shree.home) { location.replace(next); return; }
-    history.replaceState(null, '', Shree.home);
-    showHome();
+    await Shree.api('ping', {}, 15000, { url, pin });      // first time on this device, or PIN changed: ask Google
+    await Shree.rememberPin(pin);
+    unlocked(url, pin);
   }catch(e){
     fail(/wrong pin/i.test(e.message) ? 'Wrong PIN' : e.message === 'TIMEOUT' ? 'No reply — check your internet' : e.name === 'TypeError' ? 'Could not reach the URL' : e.message);
   }finally{ $('lGo').disabled = false; }
 };
+function unlocked(url, pin){
+  const c = Shree.cfg(); Object.assign(c, { url, pin }); Shree.saveCfg(c);
+  const ld = Shree.get('shree.lockDays') ?? '7', days = Number(ld) || 0;
+  Shree.set('shree.until', days ? String(Date.now() + days * 864e5) : '0');
+  Shree.markOpen();
+  $('lPin').value = '';
+  const next = new URLSearchParams(location.search).get('next');
+  if (next && next.startsWith(Shree.home) && next !== Shree.home) { location.replace(next); return; }
+  history.replaceState(null, '', Shree.home);
+  showHome(); refreshStats();      // refreshStats also re-checks the PIN with Google in the background
+}
 function fail(msg){ $('lErr').textContent = msg; const f = $('lForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }
 
 function showHome(){
@@ -259,6 +278,7 @@ function showHome(){
   $('avatar').textContent = (c.name || 'S').trim()[0].toUpperCase();
   $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   renderTiles(); renderSettings(); paintTheme();
+  if (c.pin && !Shree.get('shree.ph')) Shree.rememberPin(c.pin);
 }
 function renderTiles(){
   $('tiles').innerHTML = APPS.map(a => `<a class="tile" href="${a.href}" style="text-decoration:none;color:inherit">
@@ -290,10 +310,22 @@ function renderSettings(){
     if (u === null) return;
     const x = Shree.cfg(); x.url = u.trim(); x.pin = ''; Shree.saveCfg(x); showLock();
   };
+  Shree.faceAvailable().then(ok => {
+    $('sFaceRow').classList.toggle('hide', !ok);
+    const on = Shree.faceOn();
+    $('sFace').textContent = on ? 'Turn off' : 'Turn on';
+    $('sFaceTxt').textContent = on ? 'On · PIN still works as backup' : 'Unlock with your face instead of the PIN';
+  });
+  $('sFace').onclick = async () => {
+    if (Shree.faceOn()) { Shree.faceOff(); toast('Face ID off'); return renderSettings(); }
+    try { await Shree.faceEnable(Shree.cfg().pin); toast('Face ID on'); }
+    catch (e) { toast(e && e.name === 'NotAllowedError' ? 'Face ID not set up' : 'Face ID unavailable here'); }
+    renderSettings();
+  };
   $('sPin').onclick = async () => {
     const p = prompt('New PIN (4–20 characters, numbers are easiest to type)');
     if (p === null) return;
-    try{ await Shree.api('setPin', { newPin: p.trim() }, 15000); const x = Shree.cfg(); x.pin = p.trim(); Shree.saveCfg(x); toast('PIN changed on all devices'); }
+    try{ await Shree.api('setPin', { newPin: p.trim() }, 15000); const x = Shree.cfg(); x.pin = p.trim(); Shree.saveCfg(x); Shree.rememberPin(p.trim()); toast('PIN changed on all devices'); }
     catch(e){ toast(e.message); }
   };
 }
@@ -321,7 +353,7 @@ async function refreshStats(){
   }catch(e){}
 }
 
-Shree.isLocked() ? showLock() : (showHome(), refreshStats());
+Shree.isLocked() ? showLock(true) : (showHome(), refreshStats());
 </script>
 </body>
 </html>

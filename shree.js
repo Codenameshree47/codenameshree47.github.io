@@ -39,6 +39,39 @@
     location.replace(HOME + '?next=' + encodeURIComponent(location.pathname + location.search));
   }
 
+  /* ---- fast PIN check + Face ID (all stored in this browser only) ----
+     shree.ph   = salted SHA-256 of the last PIN the server accepted → instant unlock without waiting for Google
+     shree.fid  = Face ID passkey id;  shree.kp = PIN kept for Face ID unlocks (only while Face ID is on) */
+  function b64u(buf){ var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(t){ t = t.replace(/-/g,'+').replace(/_/g,'/'); while (t.length % 4) t += '='; var s = atob(t), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  function rnd(n){ return crypto.getRandomValues(new Uint8Array(n)); }
+  async function hashPin(pin){
+    var salt = get('shree.salt'); if (!salt){ salt = b64u(rnd(16)); set('shree.salt', salt); }
+    return b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + pin)));
+  }
+  async function rememberPin(pin){ try { set('shree.ph', await hashPin(pin)); if (get('shree.fid')) set('shree.kp', pin); } catch (e) {} }
+  async function pinMatches(pin){ var ph = get('shree.ph'); if (!ph) return false; try { return (await hashPin(pin)) === ph; } catch (e) { return false; } }
+  function forgetPin(){ set('shree.ph', null); set('shree.kp', null); }
+  async function faceAvailable(){ try { return !!(window.PublicKeyCredential && navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; } }
+  function faceOn(){ return !!(get('shree.fid') && get('shree.kp')); }
+  function faceOff(){ set('shree.fid', null); set('shree.kp', null); }
+  async function faceEnable(pin){
+    var cred = await navigator.credentials.create({ publicKey: {
+      challenge: rnd(32), rp: { name: 'Shree', id: location.hostname },
+      user: { id: rnd(16), name: 'Shree', displayName: (cfg().name || 'Shree') + ' · Shree apps' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+      timeout: 60000, attestation: 'none' } });
+    set('shree.fid', b64u(cred.rawId)); set('shree.kp', pin);
+  }
+  async function faceUnlock(){
+    var a = await navigator.credentials.get({ publicKey: {
+      challenge: rnd(32), rpId: location.hostname, userVerification: 'required', timeout: 60000,
+      allowCredentials: [{ type: 'public-key', id: unb64u(get('shree.fid')) }] } });
+    if (!a) throw new Error('Cancelled');
+    var c = cfg(); c.pin = get('shree.kp'); saveCfg(c);
+  }
+
   async function api(action, data, timeoutMs, override){
     var c = override || cfg();
     if (!c.url) throw new Error('NOCONFIG');
@@ -50,7 +83,7 @@
     finally { if (timer) clearTimeout(timer); }
     var j; try { j = await res.json(); } catch (e) { throw new Error('Backend did not reply with data — check the URL ends with /exec'); }
     if (!j.ok){
-      if (/wrong pin/i.test(j.error || '') && !override){ lock(); }
+      if (/wrong pin/i.test(j.error || '') && !override){ forgetPin(); lock(); }   // PIN changed elsewhere
       throw new Error(j.error || 'Server error');
     }
     return j;
@@ -73,6 +106,7 @@
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', function(){ document.dispatchEvent(new Event('shree:theme')); });
 
-  window.Shree = { home: HOME, markOpen: markOpen, cfg: cfg, saveCfg: saveCfg, isLocked: isLocked, api: api, lock: lock,
+  window.Shree = { home: HOME, markOpen: markOpen, rememberPin: rememberPin, pinMatches: pinMatches,
+    faceAvailable: faceAvailable, faceOn: faceOn, faceOff: faceOff, faceEnable: faceEnable, faceUnlock: faceUnlock, cfg: cfg, saveCfg: saveCfg, isLocked: isLocked, api: api, lock: lock,
     isDark: isDark, setTheme: setTheme, setAccent: setAccent, get: get, set: set };
 })();
