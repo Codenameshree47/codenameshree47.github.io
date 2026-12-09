@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oman SC Cards · Shree</title>
+<meta name="claude:search" content="Study flashcards for the Oman Standard Contract for Building and Civil Engineering Works (May 2019 Rev 01), one card per sub-clause with plain meaning, time limits, claims angle and FIDIC 1999 comparison. A 24-day reading plan tracks progress, with search, keyword filters and self-test questions. Clean white cards under a deep red header strip, with a light/dark theme toggle, like a contract study deck or revision planner.">
+<script src="../shree.js"></script>
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise study tool for a working planner.
+   IDEA: a bound contract study deck, each sub-clause an index card, with a printed 24-day reading calendar.
+   PICTURE: the live card itself, large, with the day calendar strip above.
+   COLOUR and TYPE: Oman red header and accents, white cards, green for "known"; IBM Plex Sans + Condensed numerals.
+   LAYOUT: header strip, calendar, toolbar (tabs + search + keywords), then card or list. Stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121315);--card:light-dark(#fff,#1c1d21);--ink:light-dark(#16181d,#ecebe7);--mut:light-dark(#5d6169,#a4a7ad);--line:light-dark(#e2e2de,#2e3036);--red:#c8102e;--redd:light-dark(#9e0c24,#e0334f);--redt:light-dark(#fbe9ec,#3a1820);--grn:light-dark(#00703a,#3cc27a);--grnt:light-dark(#e3f4ea,#16301f);--amb:light-dark(#8a5a00,#e4b44c);--ambt:light-dark(#fdf3dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.num{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:20px}
+header h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:22px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}.stat b{font-size:24px}.stat span{font-size:12px}}
+.stat b{display:block;font-size:30px;line-height:1}
+.stat span{font-size:13px;opacity:.9}
+.bar{height:6px;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden;margin-top:12px;flex-basis:100%}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.sync{font-size:13px;opacity:.9;flex-basis:100%;margin-top:-6px}
+.hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.homeln{flex-basis:100%;margin-bottom:-6px;color:#fff;opacity:.9;text-decoration:none;font-weight:600;font-size:14px;padding-top:env(safe-area-inset-top,0px)}
+.theme{flex:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:22px;min-height:44px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.theme:hover{background:rgba(255,255,255,.22)}
+.theme:focus-visible{outline-color:#fff}
+</style>
+<header>
+ <div class="wrap">
+  <a class="homeln" href="../" aria-label="Shree home">‹ Shree</a>
+  <div class="hd" style="flex:1 1 520px">
+   <div>
+   <h1>Oman SC B&amp;CE, card by card</h1>
+   <p>Standard Contract for Building &amp; Civil Engineering Works, May 2019 Rev 01 · Conditions of Contract, Clauses 1–22</p>
+   </div>
+   <button class="theme" id="theme" aria-label="Switch colour theme">☾ Dark</button>
+  </div>
+  <div class="stats">
+   <div class="stat"><b class="num" id="sRead">0</b><span>of <span id="sTot">0</span> read</span></div>
+   <div class="stat"><b class="num" id="sKnown">0</b><span>marked known</span></div>
+   <div class="stat"><b class="num" id="sDay">1</b><span>day of 24</span></div>
+   <div class="stat"><b class="num" id="sPace">–</b><span id="sPaceL">left for today</span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="sync" id="sync">Saving on this device…</div>
+ </div>
+</header>
+
+<style>
+.cal{padding:16px 0 4px}
+.cal h2{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 4px 7px;text-align:center;position:relative;overflow:hidden;min-height:52px}
+.day .d{font-size:16px;display:block;line-height:1.1}
+.day .m{font-size:11px;color:var(--mut)}
+.day .f{position:absolute;left:0;bottom:0;height:4px;background:var(--grn)}
+.day.today{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.day.done{background:var(--grnt)}
+.day.late{background:var(--ambt)}
+.day.sel{outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:600px){.days{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<div class="wrap cal">
+ <h2>Reading plan · 8–31 Dec 2026 · tap a day to open its cards</h2>
+ <div class="days" id="days"></div>
+</div>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .ct{font-size:12px;opacity:.75;margin-left:4px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 40px 8px 16px;font-size:16px}
+.search button{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;border-radius:50%;font-size:20px;color:var(--mut)}
+.kw{margin-top:8px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 11px;font-size:13px;min-height:32px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.om{border-color:var(--red);color:var(--redd)}
+</style>
+<div class="tools"><div class="wrap">
+ <div class="row">
+  <div class="row tabs" role="group" aria-label="View">
+   <button data-v="plan" aria-pressed="true">Day plan</button>
+   <button data-v="all" aria-pressed="false">All clauses</button>
+   <button data-v="review" aria-pressed="false">Review<span class="ct" id="cRev"></span></button>
+   <button data-v="star" aria-pressed="false">Starred<span class="ct" id="cStar"></span></button>
+  </div>
+  <div class="search">
+   <input id="q" type="search" placeholder="Search: eot, time bar, 28 days, bond…" aria-label="Search all cards" autocomplete="off">
+   <button id="qx" aria-label="Clear search" hidden>×</button>
+  </div>
+ </div>
+ <div class="row kw" id="kw" aria-label="Keyword filters"></div>
+</div></div>
+
+<style>
+main{padding:18px 0 60px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.head h2{margin:0;font-size:20px;line-height:1.2}
+.head .sub{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.25)}
+.ctop{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.cno{font-size:clamp(38px,6vw,52px);line-height:.95;color:var(--redd)}
+.ctl{font-size:clamp(20px,2.6vw,26px);line-height:1.15;margin:6px 0 0;font-weight:600;text-wrap:balance}
+.star{border:1px solid var(--line);background:none;border-radius:50%;width:44px;height:44px;font-size:20px;flex:none;color:var(--mut)}
+.star[aria-pressed=true]{color:#d79b00;border-color:#d79b00}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 26px;margin-top:18px}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.sec h3{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--mut)}
+.sec ul{margin:0;padding-left:18px}.sec li{margin:3px 0}
+.box{border-radius:10px;padding:12px 14px}
+.tl{background:var(--redt)}.tl h3{color:var(--redd)}
+.tl li{font-weight:500}
+.ca{background:var(--ambt)}.ca h3{color:var(--amb)}
+.fi{border:1px dashed var(--line)}
+.side{display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.quiz{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.quiz p{margin:0 0 10px;font-weight:600}
+.ans{background:var(--grnt);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.k{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn.r{border-color:var(--amb);color:var(--amb)}
+.btn.on{box-shadow:inset 0 0 0 2px currentColor}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.nav .pos{color:var(--mut);font-size:14px;text-align:center}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;font-weight:600}
+.b-k{background:var(--grnt);color:var(--grn)}.b-r{background:var(--ambt);color:var(--amb)}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:56px}
+.item .n{color:var(--redd);font-size:20px}
+.item .t{font-weight:600;line-height:1.25}
+.item .s{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp{font-size:14px;font-weight:600;color:var(--mut);margin:16px 0 4px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+.foot{color:var(--mut);font-size:13px;margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot button{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;min-height:36px;font-size:13px}
+mark{background:light-dark(#ffe48a,#6b5810);color:inherit;border-radius:2px}
+</style>
+<style id="shree-theme">/* ===== Shree glossy theme: shared tokens (green default, blue option, light/dark) ===== */
+:root{
+  --s-bg:#f2f5f3; --s-bg2:#e9eeeb; --s-card:#fff; --s-ink:#0f1a15; --s-ink2:#3a4a42; --s-muted:#76857d; --s-line:#e3e9e5; --s-field:#f5f8f6;
+  --s-g1:#2fa47b; --s-g2:#0d6b4f; --s-g3:#063f2f; --s-soft:#e2f2ea; --s-mint:#a8ecca;
+  --s-h1:#34b388; --s-h2:#0f7556; --s-h3:#06402f; --s-glow:13,107,79;
+  --s-shadow:0 1px 2px rgba(15,26,21,.04),0 8px 24px rgba(15,26,21,.06);
+  --s-font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --s-bg:#08100c; --s-bg2:#0f1914; --s-card:#121c17; --s-ink:#eaf2ed; --s-ink2:#c2d0c8; --s-muted:#8a9a91; --s-line:#1f2c25; --s-field:#0d1612; --s-soft:#12291f; --s-shadow:none; } }
+:root[data-theme="dark"]{ --s-bg:#08100c; --s-bg2:#0f1914; --s-card:#121c17; --s-ink:#eaf2ed; --s-ink2:#c2d0c8; --s-muted:#8a9a91; --s-line:#1f2c25; --s-field:#0d1612; --s-soft:#12291f; --s-shadow:none; }
+:root[data-accent="blue"]{ --s-bg:#f1f4f9; --s-bg2:#e6ebf3; --s-line:#dfe5ee; --s-field:#f4f7fb; --s-ink:#0e1626; --s-ink2:#36435a; --s-muted:#728097;
+  --s-g1:#3d8bfd; --s-g2:#1d4fd8; --s-g3:#0b2a6b; --s-soft:#e2ebfd; --s-mint:#a9c8ff; --s-h1:#5aa2ff; --s-h2:#1f57cc; --s-h3:#0a2462; --s-glow:29,79,216; }
+@media (prefers-color-scheme: dark){ :root[data-accent="blue"]:not([data-theme="light"]){ --s-bg:#070b14; --s-bg2:#0e1524; --s-card:#111a2b; --s-line:#1d2840; --s-field:#0c1220; --s-ink:#e9eef8; --s-ink2:#c0cadb; --s-muted:#8792a8; --s-soft:#132242; } }
+:root[data-accent="blue"][data-theme="dark"]{ --s-bg:#070b14; --s-bg2:#0e1524; --s-card:#111a2b; --s-line:#1d2840; --s-field:#0c1220; --s-ink:#e9eef8; --s-ink2:#c0cadb; --s-muted:#8792a8; --s-soft:#132242; }
+
+/* ===== SC Cards mapped onto the Shree theme ===== */
+:root, :root[data-theme=light], :root[data-theme=dark]{
+  --bg:var(--s-bg); --card:var(--s-card); --ink:var(--s-ink); --mut:var(--s-muted); --line:var(--s-line);
+  --red:var(--s-g2); --redd:var(--s-g1); --redt:var(--s-soft);
+}
+body{font-family:var(--s-font)!important;background:var(--s-bg);-webkit-font-smoothing:antialiased}
+.num{font-family:var(--s-font)!important;font-weight:800}
+.wrap{max-width:560px}
+/* glossy header card */
+header{background:none;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 0}
+header .wrap{position:relative;overflow:hidden;border-radius:28px;padding:18px 20px 18px!important;margin:0 14px;max-width:532px;
+  background:radial-gradient(120% 140% at 0% 0%,var(--s-h1) 0%,var(--s-h2) 38%,var(--s-h3) 100%);box-shadow:0 18px 40px rgba(var(--s-glow),.28)}
+header .wrap::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 32%,rgba(255,255,255,0) 50%);pointer-events:none}
+header .wrap > *{position:relative}
+@media (min-width:561px){ header .wrap{margin:0 auto} }
+header h1{font-size:24px;font-weight:800;letter-spacing:-.6px}
+header p{font-size:12.5px;opacity:.82}
+.homeln{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);flex-basis:auto;margin:0;padding-top:0;font-size:13px;font-weight:700}
+.theme{border-radius:13px;min-height:38px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+.stats{margin-top:2px;padding:12px;border-radius:18px;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.12)}
+.stat b{font-size:22px!important;font-weight:800}
+.stat span{font-size:11px!important;opacity:.8}
+.bar{background:rgba(255,255,255,.22);border-radius:9px}
+.sync{font-size:12px;opacity:.8}
+/* calendar + tools */
+.cal{padding-left:max(4vw,14px)!important;padding-right:max(4vw,14px)!important}
+.cal h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.day{border-radius:14px;background:var(--s-card);box-shadow:var(--s-shadow)}
+.day.today{border-color:var(--s-g1);box-shadow:inset 0 0 0 1px var(--s-g1)}
+.day.done{background:var(--s-soft)}
+.day .f{background:var(--s-g1)}
+.day.sel{outline:2px solid var(--s-g1)}
+.tools{background:color-mix(in srgb,var(--s-bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabs button{border-radius:13px;min-height:40px;font-size:13.5px;font-weight:700;background:var(--s-card)}
+.tabs button[aria-pressed=true]{background:var(--s-ink);color:var(--s-bg)}
+.search input{border-radius:16px;box-shadow:var(--s-shadow)}
+.chip{border-radius:99px;font-weight:600;background:var(--s-card)}
+.chip[aria-pressed=true]{background:var(--s-g2);border-color:var(--s-g2)}
+.chip.om{border-color:#c8102e;color:#c8102e}
+/* study card */
+.card{border-radius:24px;box-shadow:var(--s-shadow)}
+.cno{font-weight:800;letter-spacing:-1px}
+.ctl{font-weight:800;letter-spacing:-.3px}
+.box{border-radius:16px}
+.btn{border-radius:14px;font-weight:700}
+.btn.k{background:linear-gradient(160deg,var(--s-g1),var(--s-g2) 55%,var(--s-g3));border-color:transparent;box-shadow:0 8px 18px rgba(var(--s-glow),.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.on{box-shadow:inset 0 0 0 2px currentColor}
+.ans{background:var(--s-soft)}
+.item{border-radius:18px!important;box-shadow:var(--s-shadow)}
+.star{border-radius:14px}
+</style>
+<main><div class="wrap">
+ <div id="view"><div class="empty">Loading cards…</div></div>
+ <div class="foot">
+  <span>Keys: ← → move · Space shows answer · K got it · R review again · / search.</span>
+  <span id="resetBox"><button id="reset">Reset progress</button></span>
+ </div>
+ <p class="foot">Plain-English study notes, not legal advice. Check the signed contract, its Appendix A and any Particular Conditions for your project. FIDIC comparisons refer to the 1999 Red Book.</p>
+</div></main>
+
+<script>window.CARDS=[];function K(n,t,m,tl,c,f,q,a,k){CARDS.push({n,t,m,tl,c,f,q,a,k:k.split(',')})}</script>
+<script src="c1.js"></script><script src="c2.js"></script><script src="c3.js"></script><script src="c4.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.CARDS, N=C.length, DAYS=24;
+const START=new Date(2026,11,8);
+const CL={1:"Definitions and General",2:"The Employer",3:"The Engineer",4:"The Contractor",5:"Nominated Subcontractors",6:"Staff and Labour",7:"Plant, Materials and Workmanship",8:"Commencement, Delays and Suspension",9:"Tests on Completion",10:"Employer's Taking Over",11:"Defects Liability",12:"Measurement and Evaluation",13:"Variations and Adjustments",14:"Contract Price and Payment",15:"Termination by Employer",16:"Suspension and Termination by Contractor",17:"Anti-Bribery and Corruption",18:"Intellectual Property",19:"Risk and Responsibility",20:"Insurance",21:"Force Majeure",22:"Claims and Dispute Resolution"};
+C.forEach((c,i)=>{c.i=i;c.day=Math.floor(i*DAYS/N);c.cl=parseInt(c.n);c.txt=norm([c.n,c.t,...c.m,...c.tl,c.c,c.f,c.q,c.a,...c.k].join(' '))});
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9%]+/g,'')}
+const SYN={eot:['extensionoftime','eot'],ld:['penalt','delaydamage'],lds:['penalt','delaydamage'],toc:['takingover','toc'],pc:['performancecertificate'],dnp:['defectsnotification','dnp'],ipc:['interimpayment','ipc'],fpc:['finalpaymentcertificate'],fm:['forcemajeure'],vo:['variation'],nod:['dissatisfaction'],timebar:['timebar','time-bar','losetheright','noentitlement'],ve:['valueengineering'],boq:['billofquantit','boq']};
+const KW=['EOT','Time-bar','Notice','Claims','Delay','Programme','Penalty','Variation','Payment','Bond','Defects','Taking-over','Suspension','Termination','Force majeure','Dispute','Insurance','Measurement','Final account','Concurrent delay','Oman-specific'];
+function dateOf(d){const x=new Date(START);x.setDate(x.getDate()+d);return x}
+function todayIdx(){const t=new Date();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((a-START)/864e5)}
+
+/* ---------- state + sync ---------- */
+const LS='omansc-bce-v1';
+let S={s:{},star:{}};
+try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&x.s)S={s:x.s||{},star:x.star||{}}}catch(e){}
+let docRef=null,serverReady=false,dirty=false,pushT=null;
+function mergeIn(o){if(!o)return false;let ch=false;for(const k of ['s','star']){const src=o[k]||{};for(const id in src){const v=src[id];if(!v||typeof v.t!=='number')continue;const cur=S[k][id];if(!cur||v.t>cur.t){S[k][id]={v:v.v??null,t:v.t};ch=true}}}return ch}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function setSync(t){$('#sync').textContent=t}
+function push(){if(!serverReady){dirty=true;return}clearTimeout(pushT);pushT=setTimeout(async()=>{try{await Shree.api('kv_put',{app:'cards',items:[{key:'progress',value:JSON.parse(JSON.stringify(S))}]},20000);dirty=false;setSync('Progress saved to your Google Sheet · same on every device')}catch(e){dirty=true;setSync('Could not reach your Sheet · saved on this device, will retry');pushT=setTimeout(push,10000)}},700)}
+function setVal(k,id,v){S[k][id]={v,t:Date.now()};saveLocal();push();refresh()}
+const st=id=>S.s[id]?.v||null, starred=id=>!!S.star[id]?.v;
+try{localStorage.setItem('omansc-total',String(N))}catch(e){}
+async function loadProgress(){try{
+ setSync('Loading from your Google Sheet…');
+ const it=(await Shree.api('kv_list',{app:'cards'},20000)).items||{};
+ const first=!serverReady;serverReady=true;
+ if(it.progress&&mergeIn(it.progress)){saveLocal();refresh()}
+ if(dirty||(first&&Object.keys(S.s).length&&JSON.stringify(it.progress||{})!==JSON.stringify(S)))push();else setSync('Progress saved to your Google Sheet · same on every device');
+}catch(e){setSync('Could not reach your Sheet · saved on this device for now')}}
+loadProgress();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadProgress()});
+
+/* ---------- UI state ---------- */
+let view='plan',selDay=Math.min(Math.max(todayIdx(),0),DAYS-1),q='',tag=null,deck=[],pos=0,showAns=false,listMode=false;
+
+function dayCards(d){return C.filter(c=>c.day===d)}
+function renderDays(){const ti=todayIdx();$('#days').innerHTML=Array.from({length:DAYS},(_,d)=>{const cs=dayCards(d),r=cs.filter(c=>st(c.n)).length,dt=dateOf(d);const cls=['day',d===ti?'today':'',r===cs.length?'done':(d<ti&&r<cs.length?'late':''),view==='plan'&&!q&&!tag&&d===selDay?'sel':''].join(' ');return `<button class="${cls}" data-d="${d}" aria-label="Day ${d+1}, ${dt.toDateString()}, ${r} of ${cs.length} read"><span class="d num">${dt.getDate()}</span><span class="m">${r}/${cs.length}</span><span class="f" style="width:${cs.length?r/cs.length*100:0}%"></span></button>`}).join('')}
+
+function stats(){const read=C.filter(c=>st(c.n)).length,known=C.filter(c=>st(c.n)==='k').length;const ti=Math.min(Math.max(todayIdx(),0),DAYS-1);const behind=C.filter(c=>c.day<ti&&!st(c.n)).length;const left=C.filter(c=>c.day===ti&&!st(c.n)).length;
+ $('#sRead').textContent=read;$('#sTot').textContent=N;$('#sKnown').textContent=known;$('#sDay').textContent=todayIdx()<0?'–':Math.min(todayIdx()+1,DAYS);
+ $('#sPace').textContent=behind?behind:left;$('#sPaceL').textContent=behind?'cards behind plan':(left?'left for today':'today done ✓');
+ $('#bar').style.width=(read/N*100)+'%';
+ const rv=C.filter(c=>st(c.n)==='r').length,sr=C.filter(c=>starred(c.n)).length;$('#cRev').textContent=rv?rv:'';$('#cStar').textContent=sr?sr:''}
+
+function renderKW(){$('#kw').innerHTML=KW.map(k=>`<button class="chip${k==='Oman-specific'?' om':''}" data-k="${esc(k)}" aria-pressed="${tag===k}">${esc(k)}</button>`).join('')}
+
+function match(c){if(tag&&!c.k.includes(tag))return false;if(!q)return true;return q.split(/\s+/).filter(Boolean).every(w=>{const n=norm(w);if(!n)return true;const alts=SYN[n]||[n];return alts.some(a=>c.txt.includes(norm(a)))})}
+
+function buildDeck(){if(q||tag){const ph=norm(q),syn=SYN[ph];let d=null;if(q&&/\s/.test(q.trim())&&!syn){d=C.filter(c=>(!tag||c.k.includes(tag))&&c.txt.includes(ph));if(!d.length)d=null}deck=d||C.filter(match);listMode=true;return}
+ listMode=false;
+ if(view==='plan'){deck=dayCards(selDay)}
+ else if(view==='all'){deck=C.slice();listMode=true}
+ else if(view==='review'){deck=C.filter(c=>st(c.n)==='r')}
+ else if(view==='star'){deck=C.filter(c=>starred(c.n))}
+ if(pos>=deck.length)pos=Math.max(0,deck.length-1)}
+
+function hl(s){s=esc(s);if(!q)return s;const ws=q.split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ws.length)return s;try{return s.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>')}catch(e){return s}}
+
+function cardHTML(c){const s=st(c.n);
+ return `<article class="card" aria-labelledby="ct">
+ <div class="ctop"><div><div class="cno num">${esc(c.n.replace(/[A-C]$/,''))}${/[A-C]$/.test(c.n)?`<span style="font-size:.45em;color:var(--mut)"> part ${'ABC'.indexOf(c.n.slice(-1))+1}/3</span>`:''}${s?`<span class="badge ${s==='k'?'b-k':'b-r'}">${s==='k'?'Known':'Review'}</span>`:''}</div>
+ <h3 class="ctl" id="ct">${hl(c.t)}</h3><div style="color:var(--mut);font-size:13px;margin-top:4px">Clause ${c.cl} · ${esc(CL[c.cl])} · Day ${c.day+1} (${dateOf(c.day).toLocaleDateString('en-GB',{day:'numeric',month:'short'})})</div></div>
+ <button class="star" data-star="${esc(c.n)}" aria-pressed="${starred(c.n)}" aria-label="Star this card">★</button></div>
+ <div class="cgrid">
+  <div class="sec"><h3>What it means</h3><ul>${c.m.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></div>
+  <div class="side">
+   ${c.tl.length?`<div class="sec box tl"><h3>Time limits and notices</h3><ul>${c.tl.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></div>`:''}
+   ${c.c?`<div class="sec box ca"><h3>Planner and claims angle</h3>${hl(c.c)}</div>`:''}
+   <div class="sec box fi"><h3>vs FIDIC 1999 Red Book</h3>${hl(c.f)}</div>
+  </div>
+ </div>
+ <div class="tags">${c.k.map(k=>`<button class="chip${k==='Oman-specific'?' om':''}" data-k="${esc(k)}" aria-pressed="${tag===k}">${esc(k)}</button>`).join('')}</div>
+ <div class="quiz"><p>Test yourself: ${esc(c.q)}</p>
+  ${showAns?`<div class="ans">${esc(c.a)}</div>`:''}
+  <div class="acts">${showAns?'':`<button class="btn" id="reveal">Show answer</button>`}
+   <button class="btn k${s==='k'?' on':''}" data-mark="k">Got it ✓</button>
+   <button class="btn r${s==='r'?' on':''}" data-mark="r">Review again</button></div></div>
+ </article>`}
+
+function itemHTML(c){const s=st(c.n);return `<button class="item" data-open="${c.i}"><span class="n num">${esc(c.n)}</span><span class="t">${hl(c.t)}<span class="s">${esc(c.m[0])}</span></span><span>${s?`<span class="badge ${s==='k'?'b-k':'b-r'}">${s==='k'?'Known':'Review'}</span>`:''}${starred(c.n)?' ★':''}</span></button>`}
+
+function render(){buildDeck();renderDays();stats();renderKW();
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(!q&&!tag&&b.dataset.v===view)));
+ const v=$('#view');let head='';
+ if(q||tag){head=`<div class="head"><h2>${deck.length} card${deck.length===1?'':'s'} ${q?`match “${esc(q)}”`:''}${tag?` tagged ${esc(tag)}`:''}</h2><span class="sub">Tap a card to open it</span></div>`}
+ else if(view==='plan'){const r=deck.filter(c=>st(c.n)).length;head=`<div class="head"><h2>Day ${selDay+1} · ${dateOf(selDay).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h2><span class="sub">${r} of ${deck.length} read · Clauses ${esc(deck[0]?.n)}–${esc(deck[deck.length-1]?.n)}</span></div>`}
+ else if(view==='all'){head=`<div class="head"><h2>All ${N} cards by clause</h2><span class="sub">Tap any card to study it</span></div>`}
+ else if(view==='review'){head=`<div class="head"><h2>Review pile</h2><span class="sub">Cards you marked “Review again”</span></div>`}
+ else{head=`<div class="head"><h2>Starred cards</h2><span class="sub">Your shortlist</span></div>`}
+ if(!deck.length){v.innerHTML=head+`<div class="empty">${q||tag?'No cards match. Try fewer words, or terms like “notice”, “28 days”, “penalty”.':view==='review'?'Nothing to review. Mark a card “Review again” and it appears here.':'No starred cards yet. Tap ★ on any card.'}</div>`;return}
+ if(listMode&&openIdx===null){let html='',last=0;deck.forEach(c=>{if(view==='all'&&!q&&!tag&&c.cl!==last){html+=`<div class="grp">Clause ${c.cl} · ${esc(CL[c.cl])}</div>`;last=c.cl}html+=itemHTML(c)});v.innerHTML=head+`<div class="list">${html}</div>`;return}
+ if(listMode&&openIdx!==null){pos=Math.max(0,deck.findIndex(c=>c.i===openIdx))}
+ const c=deck[pos];
+ v.innerHTML=head+(listMode?`<button class="btn" id="back" style="margin-bottom:10px">← Back to list</button>`:'')+cardHTML(c)+
+ `<div class="nav"><button class="btn" id="prev" ${pos===0?'disabled':''}>← Previous</button><span class="pos">${pos+1} / ${deck.length}</span><button class="btn" id="next" ${pos>=deck.length-1?'disabled':''}>Next →</button></div>`}
+let openIdx=null;
+function refresh(){render()}
+function go(d){if(listMode&&openIdx!==null){const p=deck.findIndex(c=>c.i===openIdx)+d;if(deck[p]){openIdx=deck[p].i;showAns=false;render()}return}const p=pos+d;if(p>=0&&p<deck.length){pos=p;showAns=false;render();window.scrollTo({top:$('.tools').offsetTop,behavior:'smooth'})}}
+function mark(v){const c=listMode&&openIdx!==null?C[openIdx]:deck[pos];if(!c)return;const cur=st(c.n);setVal('s',c.n,cur===v?null:v);if(cur!==v&&(view==='plan'||listMode)&&!(view==='review'&&!q&&!tag))setTimeout(()=>go(1),220)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.d!==undefined){selDay=+t.dataset.d;view='plan';q='';tag=null;$('#q').value='';$('#qx').hidden=true;pos=0;openIdx=null;showAns=false;render();return}
+ if(t.dataset.v){view=t.dataset.v;q='';tag=null;$('#q').value='';$('#qx').hidden=true;pos=0;openIdx=null;showAns=false;render();return}
+ if(t.dataset.k){tag=tag===t.dataset.k?null:t.dataset.k;openIdx=null;showAns=false;render();window.scrollTo({top:$('.tools').offsetTop});return}
+ if(t.dataset.open!==undefined){openIdx=+t.dataset.open;showAns=false;render();window.scrollTo({top:$('.tools').offsetTop});return}
+ if(t.dataset.star){setVal('star',t.dataset.star,!starred(t.dataset.star));return}
+ if(t.dataset.mark){mark(t.dataset.mark);return}
+ if(t.id==='reveal'){showAns=true;render();return}
+ if(t.id==='prev')return go(-1);if(t.id==='next')return go(1);
+ if(t.id==='back'){openIdx=null;render();return}
+ if(t.id==='reset'){$('#resetBox').innerHTML='Clear all read/known marks and stars? <button id="resetY">Yes, reset</button> <button id="resetN">Cancel</button>';return}
+ if(t.id==='resetN'){$('#resetBox').innerHTML='<button id="reset">Reset progress</button>';return}
+ if(t.id==='resetY'){const now=Date.now();for(const id in S.s)S.s[id]={v:null,t:now};for(const id in S.star)S.star[id]={v:false,t:now};saveLocal();push();$('#resetBox').innerHTML='<button id="reset">Reset progress</button>';render();return}
+});
+let qt=null;
+$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();$('#qx').hidden=!q;openIdx=null;showAns=false;render()},120)});
+$('#qx').addEventListener('click',()=>{$('#q').value='';q='';$('#qx').hidden=true;openIdx=null;render();$('#q').focus()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')){if(e.key==='Escape'){e.target.blur()}return}
+ if(e.key==='/'){e.preventDefault();$('#q').focus();return}
+ const inCard=!listMode||openIdx!==null;if(!inCard)return;
+ if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+ else if(e.key===' '){e.preventDefault();showAns=!showAns;render()}
+ else if(e.key==='k'||e.key==='K')mark('k');else if(e.key==='r'||e.key==='R')mark('r')});
+
+/* theme toggle: overrides system setting, remembered on this device */
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function curTheme(){const t=document.documentElement.dataset.theme;return t==='dark'||t==='light'?t:(mq&&mq.matches?'dark':'light')}
+function paintTheme(){const d=curTheme()==='dark';const b=$('#theme');b.textContent=d?'☀ Light':'☾ Dark';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')}
+$('#theme').addEventListener('click',()=>{Shree.setTheme(curTheme()==='dark'?'light':'dark');paintTheme()});
+if(mq&&mq.addEventListener)mq.addEventListener('change',paintTheme);
+new MutationObserver(paintTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+paintTheme();
+
+/* open today on first load at the first unread card */
+{const d=dayCards(selDay);const f=d.findIndex(c=>!st(c.n));pos=f<0?0:f}
+render();
+}
+</script>
+</body>
+</html>

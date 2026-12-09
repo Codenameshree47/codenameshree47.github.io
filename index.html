@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-hub>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shree">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f5f3">
+<meta name="color-scheme" content="light dark">
+<script src="shree.js"></script>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Shree</title>
+<style>
+:root{
+  --bg:#f2f5f3; --bg2:#e9eeeb; --card:#fff; --ink:#0f1a15; --ink2:#3a4a42; --muted:#76857d; --line:#e3e9e5;
+  --g1:#2fa47b; --g2:#0d6b4f; --g3:#063f2f; --g-soft:#e2f2ea; --mint:#a8ecca; --red:#d6453d;
+  --h1:#34b388; --h2:#0f7556; --h3:#06402f; --glow-rgb:13,107,79;
+  --shadow:0 1px 2px rgba(15,26,21,.04),0 8px 24px rgba(15,26,21,.06); --field:#f5f8f6;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#08100c; --bg2:#0f1914; --card:#121c17; --ink:#eaf2ed; --ink2:#c2d0c8; --muted:#8a9a91; --line:#1f2c25; --g-soft:#12291f; --shadow:none; --field:#0d1612; } }
+:root[data-theme="dark"]{ --bg:#08100c; --bg2:#0f1914; --card:#121c17; --ink:#eaf2ed; --ink2:#c2d0c8; --muted:#8a9a91; --line:#1f2c25; --g-soft:#12291f; --shadow:none; --field:#0d1612; }
+:root[data-accent="blue"]{ --bg:#f1f4f9; --bg2:#e6ebf3; --line:#dfe5ee; --field:#f4f7fb; --ink:#0e1626; --ink2:#36435a; --muted:#728097;
+  --g1:#3d8bfd; --g2:#1d4fd8; --g3:#0b2a6b; --g-soft:#e2ebfd; --mint:#a9c8ff; --h1:#5aa2ff; --h2:#1f57cc; --h3:#0a2462; --glow-rgb:29,79,216; }
+@media (prefers-color-scheme: dark){ :root[data-accent="blue"]:not([data-theme="light"]){ --bg:#070b14; --bg2:#0e1524; --card:#111a2b; --line:#1d2840; --field:#0c1220; --ink:#e9eef8; --ink2:#c0cadb; --muted:#8792a8; --g-soft:#132242; } }
+:root[data-accent="blue"][data-theme="dark"]{ --bg:#070b14; --bg2:#0e1524; --card:#111a2b; --line:#1d2840; --field:#0c1220; --ink:#e9eef8; --ink2:#c0cadb; --muted:#8792a8; --g-soft:#132242; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.hide{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- lock screen ---------- */
+.lock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#fff;
+  background:radial-gradient(120% 90% at 20% 0%,var(--h1) 0%,var(--h2) 40%,var(--h3) 100%);overflow:hidden}
+.lock::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;top:-220px;right:-200px;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 65%)}
+.lock::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;bottom:-200px;left:-160px;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 65%)}
+.lock > *{position:relative;z-index:1}
+.lmark{width:86px;height:86px;border-radius:28px;display:grid;place-items:center;font-size:40px;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(150deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 20px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lock h1{margin:18px 0 2px;font-size:30px;font-weight:800;letter-spacing:-.8px}
+.lock p{margin:0;opacity:.8;font-size:14px;font-weight:500}
+.lform{width:100%;max-width:330px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.lfield{min-width:0;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lfield input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;color:#fff;font-size:17px;font-weight:600;letter-spacing:.5px}
+.lfield input::placeholder{color:rgba(255,255,255,.6);font-weight:500;letter-spacing:0}
+.lfield.pin input{text-align:center;font-size:24px;letter-spacing:6px}
+.lbtn{height:56px;border-radius:18px;background:#fff;color:var(--g3);font-weight:800;font-size:16px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.lbtn:disabled{opacity:.7}
+.lerr{min-height:20px;text-align:center;font-size:13.5px;font-weight:600;color:#ffd5d2}
+.lfoot{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);font-size:12px;opacity:.65}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- home ---------- */
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 30px);animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+.hello{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;
+  background:linear-gradient(145deg,var(--g1),var(--g3));box-shadow:0 6px 16px rgba(var(--glow-rgb),.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.greet{font-size:12.5px;color:var(--muted);font-weight:600}
+.name{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.acts{display:flex;gap:8px}
+.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink2)}
+.ib:active{transform:scale(.93)}
+.date{font-size:13px;font-weight:600;color:var(--muted);margin:2px 2px 12px}
+h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:24px;text-align:left;min-height:168px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.ticon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 22px var(--ts),inset 0 1px 0 rgba(255,255,255,.4)}
+.ticon::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:22px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+.tname{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.tsub{font-size:12px;color:var(--muted);font-weight:600;margin-top:-10px}
+.tstat{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink2)}
+.tstat b{font-size:16px;color:var(--ink);font-weight:800;letter-spacing:-.3px}
+.tile.soon{border:2px dashed var(--line);background:transparent;box-shadow:none;justify-content:center;align-items:center;text-align:center;color:var(--muted)}
+.tile.soon .ticon{background:var(--bg2);color:var(--muted);box-shadow:none}
+.tile.soon .ticon::after{display:none}
+
+/* settings */
+.group{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}
+.srow:first-child{border-top:0}
+.srow small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.srow select,.srow input{border:1px solid var(--line);background:var(--field);border-radius:11px;padding:8px 10px;font-size:14px;font-weight:600;max-width:55%}
+.seg{display:inline-flex;background:var(--bg2);border-radius:12px;padding:3px}
+.seg button{padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sbtn{height:36px;padding:0 13px;border-radius:11px;background:var(--g-soft);color:var(--g2);font-weight:700;font-size:13px}
+:root[data-theme="dark"] .sbtn{color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sbtn{color:var(--mint)}}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%) translateY(16px);opacity:0;visibility:hidden;width:max-content;max-width:90vw;
+  background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;transition:.25s;z-index:40}
+#toast.show{transform:translateX(-50%);opacity:1;visibility:visible}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK ============ -->
+<section class="lock hide" id="lockView">
+  <div class="lmark">S</div>
+  <h1 id="lTitle">Shree</h1>
+  <p id="lSub">Enter your PIN to unlock</p>
+  <form class="lform" id="lForm" autocomplete="off">
+    <label class="lfield hide" id="urlField"><input id="lUrl" placeholder="Web app URL (…/exec)" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="lfield pin"><input id="lPin" type="password" placeholder="PIN" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+    <button class="lbtn" id="lGo" type="submit">Unlock</button>
+    <div class="lerr" id="lErr"></div>
+  </form>
+  <div class="lfoot">Your data stays in your own Google Sheet</div>
+</section>
+
+<!-- ============ HOME ============ -->
+<main class="app hide" id="homeView">
+  <header class="top">
+    <div class="hello">
+      <div class="avatar" id="avatar">S</div>
+      <div><div class="greet" id="greet">Good day</div><div class="name" id="hname">Shree</div></div>
+    </div>
+    <div class="acts">
+      <button class="ib" id="themeBtn" aria-label="Light or dark"></button>
+      <button class="ib" id="lockBtn" aria-label="Lock"></button>
+    </div>
+  </header>
+  <div class="date" id="today"></div>
+
+  <h2>Your apps</h2>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Settings</h2>
+  <div class="group">
+    <div class="srow"><span>Auto-lock<small>Ask for the PIN again after</small></span>
+      <select id="sLock"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="0">Never</option></select></div>
+    <div class="srow"><span>Theme</span><div class="seg" id="sTheme"></div></div>
+    <div class="srow"><span>Colour</span><div class="seg" id="sAccent"></div></div>
+    <div class="srow"><span>Your name<small>Shown in the greeting</small></span><input id="sName" placeholder="Name"></div>
+    <div class="srow"><span>PIN<small>Change the unlock PIN for all apps</small></span><button class="sbtn" id="sPin">Change</button></div>
+    <div class="srow"><span>Connection<small id="sUrlTxt">Google Sheet backend</small></span><button class="sbtn" id="sUrl">Edit</button></div>
+  </div>
+  <div class="foot">Shree Apps · data stays in your Google Sheet</div>
+</main>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+const pad = n => String(n).padStart(2,'0');
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const ICO = {
+  wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.3"/>',
+  dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  cards:'<rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 8h5M11 12h5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+};
+const ico = (n, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400); }
+function readJSON(k){ try { return JSON.parse(Shree.get(k) || 'null'); } catch(e){ return null; } }
+
+/* ---------- the apps (add one line per new app) ---------- */
+const APPS = [
+  { id:'expenses', name:'OMR Ledger', sub:'Expenses & income', href:'expenses/', icon:'wallet', grad:'linear-gradient(150deg,var(--h1),var(--h3))', glow:'rgba(var(--glow-rgb),.35)', stat: statExpenses },
+  { id:'workout', name:'Workout', sub:'Routine & weight', href:'workout/', icon:'dumbbell', grad:'linear-gradient(150deg,#4f8ff0,#16409a)', glow:'rgba(29,91,184,.35)', stat: statWorkout },
+  { id:'sc-cards', name:'Oman SC Cards', sub:'Contract study deck', href:'sc-cards/', icon:'cards', grad:'linear-gradient(150deg,#e8475f,#8e0b20)', glow:'rgba(200,16,46,.32)', stat: statCards }
+];
+function statExpenses(){
+  const c = readJSON('ol.cache'); if (!c || !c.expenses) return 'Tap to see this month';
+  const m = todayStr().slice(0,7);
+  const spent = c.expenses.filter(e => (e.date||'').startsWith(m) && e.kind !== 'income' && e.kind !== 'transfer').reduce((s,e) => s + e.amount, 0);
+  return `<b class="num">${fmt(spent)}</b><br>spent this month`;
+}
+function statWorkout(){
+  const w = readJSON('shree-tracker-v1'); if (!w) return 'Tap to open';
+  const ks = Object.keys(w.w || {}).sort(); const last = ks[ks.length-1];
+  const m = todayStr().slice(0,7);
+  const done = Object.entries(w.m || {}).filter(([k,v]) => k.startsWith(m) && v === 'done').length;
+  return `${last ? `<b class="num">${Number(w.w[last]).toFixed(1)} kg</b><br>` : ''}${done} workout${done === 1 ? '' : 's'} this month`;
+}
+function statCards(){
+  const p = readJSON('omansc-bce-v1'); const n = Number(Shree.get('omansc-total') || 0);
+  const read = p && p.s ? Object.values(p.s).filter(x => x && x.v).length : 0;
+  return `<b class="num">${read}${n ? ' / ' + n : ''}</b><br>cards read`;
+}
+
+/* ---------- views ---------- */
+function showLock(){
+  const c = Shree.cfg();
+  $('homeView').classList.add('hide'); $('lockView').classList.remove('hide');
+  const first = !c.url;
+  $('urlField').classList.toggle('hide', !first);
+  $('lTitle').textContent = first ? 'Welcome' : (c.name ? 'Hi ' + c.name : 'Shree');
+  $('lSub').textContent = first ? 'Connect your Google Sheet to start' : 'Enter your PIN to unlock';
+  $('lGo').textContent = first ? 'Connect' : 'Unlock';
+  $('lUrl').value = c.url || '';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--h2').trim());
+  setTimeout(() => (first ? $('lUrl') : $('lPin')).focus(), 200);
+}
+$('lForm').onsubmit = async ev => {
+  ev.preventDefault();
+  const c = Shree.cfg();
+  const url = (c.url && $('urlField').classList.contains('hide')) ? c.url : $('lUrl').value.trim();
+  const pin = $('lPin').value.trim();
+  if (!url || !/^https:\/\//.test(url)){ return fail('Paste the Web app URL (starts with https://)'); }
+  if (!pin) return fail('Enter your PIN');
+  $('lGo').disabled = true; $('lErr').textContent = '';
+  try{
+    await Shree.api('ping', {}, 15000, { url, pin });
+    Object.assign(c, { url, pin }); Shree.saveCfg(c);
+    const days = Number(Shree.get('shree.lockDays') ?? 7);
+    Shree.set('shree.until', days ? String(Date.now() + days * 864e5) : '0');
+    $('lPin').value = '';
+    const next = new URLSearchParams(location.search).get('next');
+    if (next && next.startsWith(Shree.home) && next !== Shree.home) { location.replace(next); return; }
+    history.replaceState(null, '', Shree.home);
+    showHome();
+  }catch(e){
+    fail(/wrong pin/i.test(e.message) ? 'Wrong PIN' : e.message === 'TIMEOUT' ? 'No reply — check your internet' : e.name === 'TypeError' ? 'Could not reach the URL' : e.message);
+  }finally{ $('lGo').disabled = false; }
+};
+function fail(msg){ $('lErr').textContent = msg; const f = $('lForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }
+
+function showHome(){
+  $('lockView').classList.add('hide'); $('homeView').classList.remove('hide');
+  const c = Shree.cfg(), h = new Date().getHours();
+  $('greet').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  $('hname').textContent = c.name || 'Shree';
+  $('avatar').textContent = (c.name || 'S').trim()[0].toUpperCase();
+  $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  renderTiles(); renderSettings(); paintTheme();
+}
+function renderTiles(){
+  $('tiles').innerHTML = APPS.map(a => `<a class="tile" href="${a.href}" style="text-decoration:none;color:inherit">
+      <span class="ticon" style="background:${a.grad};--ts:${a.glow}">${ico(a.icon, 26, 2.2)}</span>
+      <span><div class="tname">${esc(a.name)}</div></span><div class="tsub">${esc(a.sub)}</div>
+      <div class="tstat">${a.stat()}</div></a>`).join('') +
+    `<div class="tile soon"><span class="ticon">${ico('plus', 24, 2.4)}</span><div style="font-size:13px;font-weight:700">More apps<br><span style="font-weight:500">coming soon</span></div></div>`;
+}
+function renderSettings(){
+  const days = Shree.get('shree.lockDays') ?? '7';
+  $('sLock').value = days;
+  $('sLock').onchange = e => { const d = Number(e.target.value); Shree.set('shree.lockDays', String(d)); Shree.set('shree.until', d ? String(Date.now() + d * 864e5) : '0'); toast(d ? `Locks after ${d} day${d > 1 ? 's' : ''}` : 'Auto-lock off'); };
+  const theme = document.documentElement.getAttribute('data-theme') || 'system';
+  $('sTheme').innerHTML = ['system','light','dark'].map(t => `<button data-t="${t}" class="${t === theme ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+  $('sTheme').querySelectorAll('button').forEach(b => b.onclick = () => { Shree.setTheme(b.dataset.t); renderSettings(); });
+  const acc = document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
+  $('sAccent').innerHTML = ['green','blue'].map(t => `<button data-a="${t}" class="${t === acc ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+  $('sAccent').querySelectorAll('button').forEach(b => b.onclick = () => { Shree.setAccent(b.dataset.a); renderSettings(); });
+  const c = Shree.cfg();
+  $('sName').value = c.name || '';
+  $('sName').onchange = e => { const x = Shree.cfg(); x.name = e.target.value.trim(); Shree.saveCfg(x); showHome(); };
+  $('sUrlTxt').textContent = c.url ? 'Connected · …' + c.url.slice(-14) : 'Not connected';
+  $('sUrl').onclick = () => {
+    const u = prompt('Web app URL (ends with /exec)', c.url || '');
+    if (u === null) return;
+    const x = Shree.cfg(); x.url = u.trim(); x.pin = ''; Shree.saveCfg(x); showLock();
+  };
+  $('sPin').onclick = async () => {
+    const p = prompt('New PIN (4–20 characters, numbers are easiest to type)');
+    if (p === null) return;
+    try{ await Shree.api('setPin', { newPin: p.trim() }, 15000); const x = Shree.cfg(); x.pin = p.trim(); Shree.saveCfg(x); toast('PIN changed on all devices'); }
+    catch(e){ toast(e.message); }
+  };
+}
+function paintTheme(){
+  $('themeBtn').innerHTML = ico(Shree.isDark() ? 'sun' : 'moon', 19);
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+}
+document.addEventListener('shree:theme', () => { if (!$('homeView').classList.contains('hide')) paintTheme(); });
+$('themeBtn').onclick = () => { Shree.setTheme(Shree.isDark() ? 'light' : 'dark'); renderSettings(); };
+$('lockBtn').innerHTML = ico('lock', 19);
+$('lockBtn').onclick = () => { const c = Shree.cfg(); c.pin = ''; Shree.saveCfg(c); showLock(); };
+
+/* refresh workout / cards numbers in the background */
+async function refreshStats(){
+  try{
+    const w = (await Shree.api('kv_list', { app: 'workout' }, 15000)).items || {};
+    const m = {}, wt = {};
+    Object.values(w).forEach(v => { if (v && v.t === 'm') m[v.d] = v.s; if (v && v.t === 'w') wt[v.d] = v.kg; });
+    Shree.set('shree-tracker-v1', JSON.stringify({ m, w: wt }));
+    const c = (await Shree.api('kv_list', { app: 'cards' }, 15000)).items || {};
+    if (c.progress) Shree.set('omansc-bce-v1', JSON.stringify(c.progress));
+    renderTiles();
+  }catch(e){}
+}
+
+Shree.isLocked() ? showLock() : (showHome(), refreshStats());
+</script>
+</body>
+</html>
