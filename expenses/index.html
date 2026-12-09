@@ -1519,7 +1519,7 @@ async function sendClip(blob){
   cap.querySelector('#micBtn').disabled = true;
   try{
     const audio = await blobToB64(blob);
-    const j = await api('parseAudio', { audio, mime: blob.type, today: todayStr() }, 20000);
+    const j = await api('parseAudio', { audio, mime: blob.type, today: todayStr() }, 30000);
     if (!cap) return;
     const said = (j.transcript || '').trim();
     if (!said && !(j.items || []).length){ setLive('Didn’t catch that — tap the mic and try again', true); return; }
