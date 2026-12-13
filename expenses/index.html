@@ -390,6 +390,22 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .swatch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 6px;border-radius:12px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--muted);border:2px solid transparent}
 .swatch i{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .swatch.on{color:var(--ink);border-color:var(--g1);background:var(--card)}
+
+.cc{cursor:pointer}
+.ccstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ccstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.ccstats span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.ccstats b{display:block;font-size:16px;font-weight:800;margin-top:2px}
+.ccstats b.over{color:var(--red)} .ccstats b.ok{color:var(--g1)}
+.ccstats small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.cclist{background:var(--card);border:1px solid var(--line);border-radius:18px;max-height:42vh;overflow:auto;margin-bottom:10px}
+.ccrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;text-align:left;border-top:1px solid var(--line)}
+.ccrow:first-child{border-top:0}
+.ccrow .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--muted);flex:none}
+.ccrow .ic.pay{background:var(--g-soft);color:var(--g1)}
+.ccrow .t{flex:1;min-width:0}.ccrow .t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccrow .t small{font-size:11.5px;color:var(--muted);font-weight:600}
+.ccrow>b{font-size:14px;font-weight:800}.ccrow>b.ok{color:var(--g1)}
 </style>
 </head>
 <body>
@@ -724,6 +740,7 @@ async function loadAll(){
     const j = await api('list');
     state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS; if (Array.isArray(j.cards)) state.cards = j.cards;
     saveCache(); state.online = true; syncLabel(); render();
+    repairCardPayments();
   }catch(e){
     if (isNetErr(e)){ state.online = false; syncLabel(); }
     else { setSync('off','Error'); toast(e.message); }
@@ -780,6 +797,7 @@ const ICONS = {
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   loan:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9.5V15h5.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
   receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'
 };
 const ico = (n, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ICONS.dots}</svg>`;
@@ -1205,35 +1223,84 @@ function renderCC(){
   box.innerHTML = credit.map(c => {
     const out = cardOutstanding(c.name);
     const month = sum(spendIn(a, b).filter(e => payLabel(e.payment) === c.name));
-    return `<div class="cc"><span class="chipi" style="background:linear-gradient(135deg,${c.color},${c.color}aa)"></span>
+    return `<div class="cc" data-ccinfo="${esc(c.name)}"><span class="chipi" style="background:linear-gradient(135deg,${c.color},${c.color}aa)"></span>
       <div class="t"><small>${esc(c.name)}</small><b class="num ${out > 0 ? '' : 'muted'}">OMR ${fmt(Math.max(out, 0))}</b>
         <span>Outstanding · ${month ? `${fmt(month)} this month` : 'nothing this month'}${out < 0 ? ` · ${fmt(-out)} paid in advance` : ''}</span></div>
       <button data-paycc="${esc(c.name)}">Pay bill</button></div>`;
   }).join('');
-  box.querySelectorAll('[data-paycc]').forEach(btn => btn.onclick = () => openPayCard(btn.dataset.paycc));
+  box.querySelectorAll('[data-paycc]').forEach(btn => btn.onclick = ev => { ev.stopPropagation(); openPayCard(btn.dataset.paycc); });
+  box.querySelectorAll('[data-ccinfo]').forEach(el => el.onclick = () => openCardInfo(el.dataset.ccinfo));
 }
-function openPayCard(name){
+// Card statement: outstanding = all purchases on the card − all payments to it
+function openCardInfo(name){
+  const mine = state.expenses.filter(e => (isExp(e) && payLabel(e.payment) === name) || (isTx(e) && e.payment === name))
+    .sort((x, y) => y.date.localeCompare(x.date) || String(y.created || '').localeCompare(String(x.created || '')));
+  const spent = sum(mine.filter(isExp)), paid = sum(mine.filter(isTx)), out = r3(spent - paid);
+  const last = mine.find(isTx);
+  const s = openSheet(`<div class="sheet-h"><h3>${esc(name)}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+    <div class="ccstats num">
+      <div><span>Outstanding</span><b class="${out > 0 ? 'over' : ''}">${fmt(Math.max(out, 0))}</b>${out < 0 ? `<small>${fmt(-out)} paid in advance</small>` : ''}</div>
+      <div><span>Spent on card</span><b>${fmt(spent)}</b></div>
+      <div><span>Paid back</span><b class="ok">${fmt(paid)}</b>${last ? `<small>last: ${dayLabel(last.date)}</small>` : ''}</div>
+    </div>
+    <div class="cclist">${mine.slice(0, 40).map(e => `<button class="ccrow" data-eid="${esc(e.id)}">
+        <span class="ic ${isTx(e) ? 'pay' : ''}">${ico(isTx(e) ? 'check' : 'receipt', 16, 2.2)}</span>
+        <span class="t"><b>${esc(isTx(e) ? 'Bill payment' : (e.description || e.category))}</b><small>${dayLabel(e.date)}${isTx(e) ? '' : ' · ' + esc(e.category)}</small></span>
+        <b class="num ${isTx(e) ? 'ok' : ''}">${isTx(e) ? '−' : '+'}${fmt(e.amount)}</b></button>`).join('') || emptyHtml('Nothing on this card yet', 'Purchases paid with it will show here')}</div>
+    <div style="font-size:12.5px;color:var(--muted);padding:2px 6px 0">Purchases add to the outstanding; bill payments reduce it and are not counted as spending.</div>
+    <div class="row-btns"><button class="btn primary" id="ciPay">Pay bill</button></div>`);
+  s.querySelector('#ciPay').onclick = () => { closeSheet(s); openPayCard(name); };
+  s.querySelectorAll('[data-eid]').forEach(b => b.onclick = () => { closeSheet(s); openEdit(b.dataset.eid); });
+}
+function openPayCard(name, entry){
+  const credit = cardList().filter(c => c.type === 'credit');
+  if (!credit.some(c => c.name === name) && credit.length) name = credit[0].name;
   const out = Math.max(cardOutstanding(name), 0);
-  const s = openSheet(`<div class="sheet-h"><h3>Pay ${esc(name)}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+  const s = openSheet(`<div class="sheet-h"><h3>${entry ? 'Edit card payment' : 'Pay ' + esc(name)}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div class="pv">
       <div class="pv-top"><span class="ctile" style="width:44px;height:44px;background:${payColor(name)}22;color:${payColor(name)}">${ico('wallet', 20)}</span>
-        <label class="pv-amt"><span>OMR</span><input id="ccAmt" inputmode="decimal" value="${out ? out : ''}" placeholder="0.000"></label></div>
-      <div class="pv-grid"><label class="inp full"><span>Date paid</span><input id="ccDate" type="date" value="${todayStr()}"></label></div>
+        <label class="pv-amt"><span>OMR</span><input id="ccAmt" inputmode="decimal" value="${entry ? entry.amount : (out ? out : '')}" placeholder="0.000"></label></div>
+      <div class="pv-grid">
+        <label class="inp"><span>Date paid</span><input id="ccDate" type="date" value="${entry ? esc(entry.date) : todayStr()}"></label>
+        <label class="inp"><span>Card</span><select id="ccCard">${credit.map(c => `<option ${c.name === name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+      </div>
     </div>
-    <div style="font-size:12.5px;color:var(--muted);padding:0 6px">This lowers the outstanding only. It is <b>not</b> counted as spending — your card purchases already were.</div>
-    <div class="row-btns"><button class="btn primary" id="ccSave">Save payment</button></div>`);
+    <div style="font-size:12.5px;color:var(--muted);padding:0 6px">${entry ? '' : `Outstanding now: <b>${fmt(out)}</b>. `}This lowers the outstanding only. It is <b>not</b> counted as spending — your card purchases already were.</div>
+    <div class="row-btns">${entry ? `<button class="btn danger" id="ccDel">${ico('trash', 18)}</button>` : ''}<button class="btn primary" id="ccSave" style="flex:3">${entry ? 'Save changes' : 'Save payment'}</button></div>`);
+  if (entry){
+    let armed = false;
+    s.querySelector('#ccDel').onclick = ev => { if (!armed){ armed = true; ev.currentTarget.innerHTML = 'Tap again'; return; } closeSheet(s); removeExpense(entry.id); };
+  }
   s.querySelector('#ccSave').onclick = async () => {
-    const amount = r3(parseFloat(s.querySelector('#ccAmt').value));
+    const amount = r3(parseFloat(s.querySelector('#ccAmt').value)), card = s.querySelector('#ccCard').value || name;
     if (!(amount > 0)){ toast('Enter the amount you paid'); return; }
-    const item = { id: uid(), kind: 'transfer', amount, date: s.querySelector('#ccDate').value || todayStr(), payment: name, category: 'Card payment', description: 'Card bill paid', source: 'app' };
+    const date = s.querySelector('#ccDate').value || todayStr();
+    if (entry){
+      if (entry._pending){ toast('Wait until it has synced'); return; }
+      const item = { id: entry.id, kind: 'transfer', amount, date, payment: card, category: 'Card payment', description: 'Card bill paid' };
+      try{ const j = await api('update', { item }); Object.assign(entry, j.item); saveCache(); closeSheet(s); render(); toast('Payment updated'); }
+      catch(err){ toast(isNetErr(err) ? 'You are offline — try again later' : err.message); }
+      return;
+    }
+    const item = { id: uid(), kind: 'transfer', amount, date, payment: card, category: 'Card payment', description: 'Card bill paid', source: 'app' };
     closeSheet(s);
     state.expenses.push(Object.assign({ type: 'Transfer', _pending: true, created: new Date().toISOString() }, item)); render();
-    try{ await api('add', { items: [item] }); const e = state.expenses.find(x => x.id === item.id); if (e) delete e._pending; saveCache(); render(); toast(`Payment saved · ${name}`); }
+    try{ await api('add', { items: [item] }); const e = state.expenses.find(x => x.id === item.id); if (e) delete e._pending; saveCache(); render(); toast(`Payment saved · ${card}`); }
     catch(err){
       if (isNetErr(err)){ state.pending.push({ items: [item] }); savePending(); saveCache(); syncLabel(); toast('No signal — saved, will sync later'); }
       else { state.expenses = state.expenses.filter(x => x.id !== item.id); render(); toast('Not saved: ' + err.message); }
     }
   };
+}
+// Card payments that were accidentally saved as expenses (old edit screen) → turn back into payments
+async function repairCardPayments(){
+  const bad = state.expenses.filter(e => !isTx(e) && !isInc(e) && e.source === 'app' && e.description === 'Card bill paid' && !e._pending);
+  let n = 0;
+  for (const e of bad){
+    const item = { id: e.id, kind: 'transfer', amount: e.amount, date: e.date, payment: payLabel(e.payment) || e.payment, category: 'Card payment', description: 'Card bill paid' };
+    try { const j = await api('update', { item }); Object.assign(e, j.item); n++; } catch (err) {}
+  }
+  if (n){ saveCache(); render(); toast(`Fixed ${n} card payment${n > 1 ? 's' : ''} that was counted as spending`); }
 }
 
 /* ============ payment methods (Settings) ============ */
@@ -1300,6 +1367,7 @@ function payToggle(cur){ const c0 = payLabel(cur) || defaultPay(); return `<div 
 
 function openEdit(id){
   const e = state.expenses.find(x => x.id === id); if (!e) return;
+  if (isTx(e)) return openPayCard(e.payment, e);
   let pay = payLabel(e.payment) || defaultPay(), kind = isInc(e) ? 'income' : 'expense';
   const s = openSheet(`<div class="sheet-h"><h3>Edit entry</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div class="pv">
