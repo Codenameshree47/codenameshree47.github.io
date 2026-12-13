@@ -390,6 +390,33 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .swatch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 6px;border-radius:12px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--muted);border:2px solid transparent}
 .swatch i{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .swatch.on{color:var(--ink);border-color:var(--g1);background:var(--card)}
+
+/* 50/30/20 */
+.rule .rrow{padding:10px 2px 4px}
+.rule .rrow+.rrow{border-top:1px solid var(--line)}
+.rule .rtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:14.5px}
+.rule .rtop i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px;vertical-align:1px}
+.rule .rtop em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;margin-left:4px}
+.rule .rtop b{font-weight:800}.rule .rtop b.over{color:var(--red)}
+.rule .track{margin:8px 0 6px;height:7px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.rule .fill{height:100%;border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.group .srow .del{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--muted);flex:none}
+#ruleBox:empty{display:none}#ruleBox .card{margin-top:14px}
+.rule small{font-size:12px;font-weight:600}.rule small.good{color:var(--g1)}.rule small.warn{color:#d4790a}
+.rule-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13.5px;font-weight:500;padding:4px 2px}
+.btn.sm{height:38px;padding:0 14px;font-size:13.5px;flex:none}
+.salrow{display:grid;grid-template-columns:1fr 1fr}
+.salrow .field+.field{border-left:1px solid var(--line)}
+.pcts{display:flex;gap:6px}
+.pcts label{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pcts input{width:46px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);text-align:center;font-weight:800;font-size:15px;color:var(--ink);outline:none}
+.pcts span{font-size:10.5px;color:var(--muted);font-weight:700}
+.bkbox summary{list-style:none;cursor:pointer}.bkbox summary::-webkit-details-marker{display:none}.bkbox .chev{color:var(--muted);transition:transform .2s;display:grid}.bkbox[open] .chev{transform:rotate(180deg)}
+.srow.bk{padding:10px 16px;font-size:14px}
+.seg.tiny{padding:3px;border-radius:11px}
+.seg.tiny button{padding:6px 9px;font-size:12px;border-radius:9px}
+.seg.tiny button.on.need{color:#3d7be0}.seg.tiny button.on.want{color:#e8833a}.seg.tiny button.on.save{color:#0d8a63}
+.srow small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 </style>
 </head>
 <body>
@@ -421,6 +448,8 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
     <button class="typebar" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
 
     <section id="ccBox"></section>
+
+    <section id="ruleBox"></section>
 
     <section class="card" id="homeDonut"></section>
 
@@ -766,7 +795,7 @@ const ICONS = {
   cal:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
   sort:'<path d="M7 4v16M3 16l4 4 4-4"/><path d="M17 20V4M13 8l4-4 4 4"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
-  chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+  chevDown:'<path d="m6 9 6 6 6-6"/>', chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
   up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
   trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
   trendUp:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>', trendDown:'<path d="m3 7 6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
@@ -976,6 +1005,7 @@ function renderHome(){
   $('hBorrow').innerHTML = `${ico('loan', 14, 2.2)} Borrowed ${fmt(borrowed)} — not counted as earnings`;
 
   renderCC();
+  $('ruleBox').innerHTML = ruleCardHtml(a, b, isCur); wireRule($('ruleBox'));
   const dn = $('homeDonut');
   if (state.loading && !state.expenses.length){
     dn.innerHTML = `<div class="donut-wrap"><div class="sk" style="width:140px;height:140px;border-radius:50%"></div><div style="flex:1;display:grid;gap:10px">${'<div class="sk" style="height:14px"></div>'.repeat(4)}</div></div>`;
@@ -1097,6 +1127,7 @@ function renderInsights(){
     <div class="kpi"><span>Earned</span><b class="num" style="color:var(--g1)">${earned ? '+' + fmt(earned) : '—'}</b><small class="muted">${borrowed ? `+ ${fmt(borrowed)} borrowed (not counted)` : 'salary, sales, refunds…'}</small></div>
     <div class="kpi"><span>${earned && saved < 0 ? 'Overspent' : 'Saved'}</span><b class="num ${earned && saved < 0 ? 'up' : ''}">${earned ? fmt(Math.abs(saved)) : '—'}</b><small class="${earned ? (saved < 0 ? 'up' : 'down') : 'muted'}">${earned ? `${Math.round(saved / earned * 100)}% savings rate` : 'add income to see this'}</small></div>
   </div>`;
+  if (I.view === 'month') html += ruleCardHtml(a, b, todayStr().slice(0, 7) === a.slice(0, 7));
   // income vs spending
   const io = [];
   const span = I.view === 'year' ? 12 : 6;
@@ -1115,7 +1146,7 @@ function renderInsights(){
   const mx = Math.max(...bars.map(x => x.v), 1);
   html += `<div class="card"><div class="card-head"><h3>Spending trend</h3><span class="sub">${I.view === 'year' ? 'by month' : 'last 6 months'}</span></div>
     <div class="trend">${bars.map(x => `<div class="m ${x.cur ? 'cur' : ''}">${x.cur && x.v ? `<em class="num">${fmt0(x.v)}</em>` : ''}<i style="height:${Math.max(4, x.v / mx * 100)}%"></i><span>${x.l}</span></div>`).join('')}</div></div>`;
-  if (!list.length){ $('insBody').innerHTML = html + `<div class="card">${emptyHtml('Nothing in this period', 'Log some expenses to see the breakdown')}</div>`; return; }
+  if (!list.length){ $('insBody').innerHTML = html + `<div class="card">${emptyHtml('Nothing in this period', 'Log some expenses to see the breakdown')}</div>`; wireRule($('insBody')); return; }
   // donut + categories with budgets
   html += `<div class="card"><div class="card-head"><h3>By category</h3><span class="sub">tap to open</span></div>${donutHtml(list, total, { max: 5 })}
     <div style="margin-top:14px">${byCategory(list).map(([n, v]) => {
@@ -1136,7 +1167,7 @@ function renderInsights(){
   html += `<div class="card list"><div class="card-head" style="padding:10px 10px 0"><h3>Top items</h3></div>` +
     Object.values(items).sort((x, y) => y.v - x.v).slice(0, 5).map(t => `<div class="row" style="pointer-events:none">${ctile(t.c)}<span class="t"><div class="d">${esc(t.n)}</div><div class="c">${t.k}× · ${esc(t.c)}</div></span><span class="a"><b class="num">${fmt(t.v)}</b></span></div>`).join('') + `</div>`;
   html += `<button class="btn block" id="csvBtn" style="margin-top:14px">${ico('download', 18)} Download ${I.view === 'year' ? I.y : MONTHS_L[I.m] + ' ' + I.y} as CSV</button>`;
-  $('insBody').innerHTML = html;
+  $('insBody').innerHTML = html; wireRule($('insBody'));
   $('insBody').querySelectorAll('[data-cat]').forEach(el => el.addEventListener('click', () => {
     Object.assign(state.act, { cat: el.getAttribute('data-cat'), preset: 'custom', from: a, to: b }); go('activity');
   }));
@@ -1150,6 +1181,114 @@ function downloadCSV(list, stem){
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
   a.download = `omr-ledger-${stem}.csv`;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ============ 50/30/20 rule — targets come from the salary typed in Settings (not from logged income) ============ */
+const budget = Object.assign({ salary: [], split: { need: 50, want: 30, save: 20 }, buckets: {} }, LS.get('ol.budget', {}));
+let budPending = LS.get('ol.budPending', {}), budT = 0;
+const NEED_CATS = ['Rent','Utilities','Groceries','Transport','Car','Health & fitness','Insurance','Family support','Education'];
+const BUCKETS = [['need','Needs','#3d7be0'], ['want','Wants','#e8833a'], ['save','Savings','#0d8a63']];
+function bucketOf(cat){
+  const b = budget.buckets[cat]; if (b) return b;
+  if (NEED_CATS.includes(cat)) return 'need';
+  if (/invest|saving|deposit|\bfd\b|sip/i.test(cat)) return 'save';
+  return 'want';
+}
+// salary that applies to a month 'YYYY-MM': the latest entry starting on or before it
+function salaryFor(ym){ let v = 0; budget.salary.slice().sort((x, y) => x.from.localeCompare(y.from)).forEach(s => { if (s.from <= ym) v = s.amount; }); return v; }
+function saveBudget(...keys){
+  LS.set('ol.budget', budget);
+  keys.forEach(k => budPending[k] = budget[k]); LS.set('ol.budPending', budPending);
+  clearTimeout(budT); budT = setTimeout(flushBudget, 500);
+}
+async function flushBudget(){
+  const keys = Object.keys(budPending); if (!keys.length || !cfg.url) return;
+  try { await api('kv_put', { app: 'expenses', items: keys.map(k => ({ key: k, value: budPending[k] })) }); keys.forEach(k => delete budPending[k]); LS.set('ol.budPending', budPending); }
+  catch (e) { budT = setTimeout(flushBudget, 15000); }
+}
+async function loadBudget(){
+  if (!cfg.url) return;
+  try {
+    await flushBudget();
+    const it = (await api('kv_list', { app: 'expenses' })).items || {};
+    ['salary','split','buckets'].forEach(k => { if (!(k in budPending) && it[k] != null) budget[k] = it[k]; });
+    LS.set('ol.budget', budget); render();
+  } catch (e) {}
+}
+function ruleData(a, b){
+  const ym = a.slice(0, 7), sal = salaryFor(ym);
+  const got = { need: 0, want: 0, save: 0 };
+  spendIn(a, b).forEach(e => got[bucketOf(e.category)] += e.amount);
+  const tgt = {}; BUCKETS.forEach(([k]) => tgt[k] = sal * (budget.split[k] || 0) / 100);
+  const savedNow = sal - got.need - got.want;     // what's left of the salary after needs and wants (invested amounts count as saved)
+  return { sal, got, tgt, savedNow };
+}
+function ruleCardHtml(a, b, isCur){
+  const R = ruleData(a, b), sp = budget.split;
+  if (!R.sal) return `<div class="card rule"><div class="card-head"><h3>${sp.need}/${sp.want}/${sp.save} rule</h3></div>
+    <div class="rule-empty">Add your monthly salary in Settings to see Needs, Wants and Savings.<button class="btn sm" data-goset>Add salary</button></div></div>`;
+  const row = ([k, name, col]) => {
+    const tgt = R.tgt[k];
+    if (k === 'save'){
+      const v = R.savedNow, ok = v >= tgt;
+      return `<div class="rrow"><div class="rtop"><span><i style="background:${col}"></i>${name} <em>${sp[k]}%</em></span>
+        <span class="num"><b class="${v < 0 ? 'over' : ''}">${v < 0 ? '−' : ''}${fmt(Math.abs(v))}</b><span class="muted"> / ${fmt0(tgt)}</span></span></div>
+        <div class="track"><div class="fill" style="width:${tgt ? Math.max(0, Math.min(v / tgt, 1)) * 100 : 0}%;background:${col}"></div></div>
+        <small class="${ok ? 'good' : 'warn'}">${v < 0 ? 'Spending is above your salary' : ok ? (isCur ? 'On track' : 'Target met') : `${fmt(tgt - v)} short of target`}${isCur ? ' · salary minus needs & wants so far' : ''}</small></div>`;
+    }
+    const v = R.got[k], over = v > tgt;
+    return `<div class="rrow"><div class="rtop"><span><i style="background:${col}"></i>${name} <em>${sp[k]}%</em></span>
+      <span class="num"><b class="${over ? 'over' : ''}">${fmt(v)}</b><span class="muted"> / ${fmt0(tgt)}</span></span></div>
+      <div class="track"><div class="fill" style="width:${tgt ? Math.min(v / tgt, 1) * 100 : 0}%;background:${over ? 'var(--red)' : col}"></div></div>
+      <small class="${over ? 'warn' : 'muted'}">${over ? `${fmt(v - tgt)} over` : `${fmt(tgt - v)} left`}</small></div>`;
+  };
+  return `<div class="card rule"><div class="card-head"><h3>${sp.need}/${sp.want}/${sp.save} rule</h3><span class="sub num">salary ${fmt(R.sal)}</span></div>${BUCKETS.map(row).join('')}</div>`;
+}
+function wireRule(box){ box.querySelectorAll('[data-goset]').forEach(b => b.onclick = () => go('settings')); }
+
+function budgetSection(){
+  const now = todayStr().slice(0, 7), sp = budget.split;
+  const hist = budget.salary.slice().sort((x, y) => y.from.localeCompare(x.from));
+  const expCats = state.categories.filter(c => c.type !== 'Income' && c.type !== 'Transfer');
+  const ml = ym => `${MONTHS[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+  return `<div class="group-t">Monthly salary · 50/30/20</div>
+    <div class="group">
+      <div class="salrow"><label class="field"><span>Salary (OMR)</span><input id="salAmt" inputmode="decimal" placeholder="${salaryFor(now) ? fmt(salaryFor(now)) : '0.000'}"></label>
+        <label class="field"><span>From month</span><input id="salFrom" type="month" value="${now}"></label></div>
+      <div style="padding:0 16px 14px"><button class="btn primary block" id="salSave" style="height:44px">Save salary</button></div>
+      ${hist.length ? hist.map((h, i) => `<div class="srow"><span>${fmt(h.amount)}<small>from ${ml(h.from)}${h.from <= now && salaryFor(now) === h.amount && hist.findIndex(x => x.from <= now) === i ? ' · current' : ''}</small></span><button class="del" data-saldel="${h.from}" aria-label="Remove">${ico('x', 16)}</button></div>`).join('')
+        : `<div class="status">No salary yet. When your salary changes, add the new amount from that month — earlier months keep the old one.</div>`}
+    </div>
+    <div class="group" style="margin-top:10px">
+      <div class="srow"><span>Split<small>Needs / Wants / Savings — must add up to 100</small></span>
+        <div class="pcts">${BUCKETS.map(([k, n]) => `<label><input data-pct="${k}" inputmode="numeric" value="${sp[k]}"><span>${n[0]}</span></label>`).join('')}</div></div>
+      <div class="status" id="pctMsg" style="padding-top:0">Total ${sp.need + sp.want + sp.save}%</div>
+    </div>
+    <details class="group bkbox" style="margin-top:10px">
+      <summary class="srow" style="border-top:0"><span>Category buckets<small>Which categories count as Needs, Wants or Savings</small></span><span class="chev">${ico('chevDown', 18, 2.4)}</span></summary>
+      ${expCats.map(c => `<div class="srow bk"><span>${esc(c.name)}</span><div class="seg tiny">${BUCKETS.map(([k, n]) => `<button data-bk="${esc(c.name)}" data-b="${k}" class="${bucketOf(c.name) === k ? 'on ' + k : ''}">${n}</button>`).join('')}</div></div>`).join('')}
+    </details>`;
+}
+function wireBudget(){
+  $('salSave').onclick = () => {
+    const amount = r3(parseFloat($('salAmt').value)), from = $('salFrom').value;
+    if (!(amount > 0)) { toast('Enter your monthly salary'); return; }
+    if (!/^\d{4}-\d{2}$/.test(from)) { toast('Pick the month it starts'); return; }
+    budget.salary = budget.salary.filter(x => x.from !== from).concat({ from, amount });
+    saveBudget('salary'); toast(`Salary ${fmt(amount)} from ${MONTHS[Number(from.slice(5)) - 1]} ${from.slice(0, 4)}`); renderSettings();
+  };
+  document.querySelectorAll('[data-saldel]').forEach(b => b.onclick = () => { budget.salary = budget.salary.filter(x => x.from !== b.dataset.saldel); saveBudget('salary'); renderSettings(); });
+  document.querySelectorAll('[data-pct]').forEach(inp => inp.onchange = () => {
+    const v = {}; document.querySelectorAll('[data-pct]').forEach(x => v[x.dataset.pct] = Math.max(0, Math.round(Number(x.value) || 0)));
+    const tot = v.need + v.want + v.save;
+    $('pctMsg').textContent = tot === 100 ? 'Saved · total 100%' : `Total ${tot}% — make it 100 to save`;
+    $('pctMsg').style.color = tot === 100 ? '' : 'var(--red)';
+    if (tot === 100) { budget.split = v; saveBudget('split'); }
+  });
+  document.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => {
+    budget.buckets[b.dataset.bk] = b.dataset.b; saveBudget('buckets');
+    b.parentNode.querySelectorAll('button').forEach(x => x.className = x === b ? 'on ' + x.dataset.b : '');
+  });
 }
 
 /* ============ SETTINGS ============ */
@@ -1169,6 +1308,8 @@ function renderSettings(){
       </select></label>
       <div class="srow"><span>AI reading on by default</span><label class="toggle"><input type="checkbox" id="sAi" ${cfg.ai ? 'checked' : ''}></label></div>
     </div>
+
+    ${budgetSection()}
 
     ${cardsSection()}
 
@@ -1192,7 +1333,7 @@ function renderSettings(){
   $('sLang').onchange = e => { cfg.lang = e.target.value; LS.set('ol.cfg', cfg); };
   $('sAi').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); };
   $('sAccent').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { setAccent(b.dataset.a); renderSettings(); });
-  wireCards();
+  wireCards(); wireBudget();
   $('sTheme').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { setTheme(b.dataset.t); renderSettings(); });
 }
 
@@ -1724,7 +1865,7 @@ $('iPrev').onclick = () => { const I = state.ins; if (I.view === 'year') I.y--; 
 $('iNext').onclick = () => { const I = state.ins; if (I.view === 'year') I.y++; else if (++I.m > 11){ I.m = 0; I.y++; } renderInsights(); };
 window.addEventListener('online', () => { state.online = true; loadAll(); });
 window.addEventListener('offline', () => { state.online = false; syncLabel(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg.url) loadAll(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg.url){ loadAll(); loadBudget(); } });
 
 /* ============ start ============ */
 (function start(){
@@ -1736,6 +1877,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   state.loading = !state.expenses.length;
   go('home');
   loadAll().finally(() => { if (state.loading){ state.loading = false; render(); } });
+  loadBudget();
 })();
 </script>
 </body>
