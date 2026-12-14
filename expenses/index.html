@@ -703,7 +703,15 @@ async function api(action, data, timeoutMs){
   const ctl = (timeoutMs && window.AbortController) ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
   let res;
-  try { res = await fetch(cfg.url, { method:'POST', body: JSON.stringify(Object.assign({ action, token: cfg.pin }, data || {})), signal: ctl ? ctl.signal : undefined }); }
+  const body = JSON.stringify(Object.assign({ action, token: cfg.pin }, data || {}));
+  try {
+    // Google's reply comes back through a redirect that iPhones sometimes drop ("Load failed") even though
+    // the script already ran — so try once more. Safe: saving the same entry twice is ignored by the Sheet.
+    for (let attempt = 0; ; attempt++){
+      try { res = await fetch(cfg.url, { method:'POST', body, signal: ctl ? ctl.signal : undefined }); break; }
+      catch(e){ if (attempt >= 1 || (e && e.name === 'AbortError') || !navigator.onLine) throw e; await new Promise(r => setTimeout(r, 700)); }
+    }
+  }
   catch(e){ if (e && e.name === 'AbortError') throw new Error('TIMEOUT'); throw e; }
   finally { if (timer) clearTimeout(timer); }
   let j; try { j = await res.json(); } catch(e){ throw new Error('Backend did not reply with data — check the URL ends with /exec'); }

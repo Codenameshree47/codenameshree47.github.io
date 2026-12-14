@@ -78,7 +78,13 @@
     var ctl = (timeoutMs && window.AbortController) ? new AbortController() : null;
     var timer = ctl ? setTimeout(function(){ ctl.abort(); }, timeoutMs) : null;
     var res;
-    try { res = await fetch(c.url, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, token: c.pin }, data || {})), signal: ctl ? ctl.signal : undefined }); }
+    var body = JSON.stringify(Object.assign({ action: action, token: c.pin }, data || {}));
+    try {
+      for (var attempt = 0; ; attempt++){   // one retry: iPhones sometimes drop Google's redirected reply
+        try { res = await fetch(c.url, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined }); break; }
+        catch (e1){ if (attempt >= 1 || (e1 && e1.name === 'AbortError') || !navigator.onLine) throw e1; await new Promise(function(r){ setTimeout(r, 700); }); }
+      }
+    }
     catch (e) { if (e && e.name === 'AbortError') throw new Error('TIMEOUT'); throw e; }
     finally { if (timer) clearTimeout(timer); }
     var j; try { j = await res.json(); } catch (e) { throw new Error('Backend did not reply with data — check the URL ends with /exec'); }
