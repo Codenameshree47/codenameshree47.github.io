@@ -737,12 +737,13 @@ async function loadAll(){
   setSync('busy','Syncing…');
   try{
     await flushPending();
-    const j = await api('list');
+    const j = await api('list', {}, 25000);
     state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS; if (Array.isArray(j.cards)) state.cards = j.cards;
     saveCache(); state.online = true; syncLabel(); render();
     repairCardPayments();
   }catch(e){
-    if (isNetErr(e)){ state.online = false; syncLabel(); }
+    if (isNetErr(e) && !navigator.onLine){ state.online = false; syncLabel(); }
+    else if (isNetErr(e) || e.message === 'TIMEOUT'){ setSync('off', 'Sheet not responding'); toast('Can’t reach your Google script — showing saved data'); }
     else { setSync('off','Error'); toast(e.message); }
   }
 }
@@ -1595,7 +1596,7 @@ async function sendClip(blob){
     await processText(said || (j.items[0] && j.items[0].description) || 'voice note', 'voice', j.items || []);
   }catch(e){
     if (!cap) return;
-    const msg = e.message === 'TIMEOUT' ? 'AI took too long' : isNetErr(e) ? 'No internet' : /AI key/i.test(e.message) ? 'Voice needs the AI key in your Sheet' : 'Couldn’t read the voice';
+    const msg = e.message === 'TIMEOUT' ? 'AI took too long' : isNetErr(e) ? (navigator.onLine ? 'Can’t reach your Google script' : 'No internet') : /AI key/i.test(e.message) ? 'Voice needs the AI key in your Sheet' : 'Couldn’t read the voice';
     setLive(msg + ' — tap the mic to try again', true);
     toast(msg + '. Type instead?', 'Type', switchToTyping, 6000);
   }finally{ if (cap){ const b = cap.querySelector('#micBtn'); if (b) b.disabled = false; } }
