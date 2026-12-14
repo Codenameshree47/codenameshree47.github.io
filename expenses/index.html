@@ -747,11 +747,16 @@ async function loadAll(){
     await flushPending();
     const j = await api('list', {}, 25000);
     state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS; if (Array.isArray(j.cards)) state.cards = j.cards;
-    saveCache(); state.online = true; syncLabel(); render();
+    saveCache(); state.online = true; loadAll._retried = false; loadAll._failed = false; syncLabel(); render();
     repairCardPayments();
   }catch(e){
+    loadAll._failed = true;
     if (isNetErr(e) && !navigator.onLine){ state.online = false; syncLabel(); }
-    else if (isNetErr(e) || e.message === 'TIMEOUT'){ setSync('off', 'Sheet not responding'); toast('Can’t reach your Google script — showing saved data'); }
+    else if (isNetErr(e) || e.message === 'TIMEOUT'){
+      // often just interrupted (e.g. by iPhone's mic pop-up) → quietly try again before showing an error
+      if (!loadAll._retried){ loadAll._retried = true; setTimeout(loadAll, 2500); return; }
+      setSync('off', 'Sheet not responding'); toast('Can’t reach your Google script — showing saved data');
+    }
     else { setSync('off','Error'); toast(e.message); }
   }
 }
@@ -1541,13 +1546,23 @@ function vrecRelease(){
   if (!vrec) return;
   cancelAnimationFrame(vrec.raf);
   try{ vrec.stream.getTracks().forEach(t => t.stop()); }catch(e){}     // turns the orange mic dot off
-  try{ vrec.ctx && vrec.ctx.close(); }catch(e){}
+  try{ vrec.src && vrec.src.disconnect(); }catch(e){}
   if (cap) cap.querySelectorAll('#wave i').forEach(b => { b.style.height = ''; b.style.opacity = ''; });
 }
 function vrecCancel(){ if (!vrec) return; vrec.cancelled = true; try{ vrec.mr.state !== 'inactive' && vrec.mr.stop(); }catch(e){} vrecRelease(); vrec = null; vrecUi(false); }
+let vctx = null;   // one audio context per app session, started from a tap
+function warmAudio(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    if (!vctx || vctx.state === 'closed') vctx = new AC();
+    if (vctx.state !== 'running') vctx.resume();
+  }catch(e){ vctx = null; }
+  return vctx;
+}
 async function toggleRecorder(){
   if (vrec){ if (vrec.mr.state === 'recording') vrec.mr.stop(); return; }   // second tap = done
   let stream;
+  warmAudio();      // must happen right in the tap — after iPhone's "Allow microphone" pop-up it's too late
   setLive('Starting mic…', true); vrecUi(true);
   try{ stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
   catch(e){
@@ -1569,23 +1584,30 @@ async function toggleRecorder(){
     if (!v.spoke && Date.now() - v.t0 < 1500){ setLive('Tap the mic and speak', true); return; }
     sendClip(new Blob(v.chunks, { type: mr.mimeType || mime || 'audio/mp4' }));
   };
-  // level meter + auto-stop: stops 1.4 s after you finish talking, or after 12 s, or after 6 s of silence at the start
+  // level meter + auto-stop: stops 1.4 s after you finish talking, or after 12 s.
+  // If the meter can't run (first use after the mic pop-up), keep recording until you tap again (max 12 s).
+  const manual = () => { v.manual = true; v.spoke = true; setTimeout(() => { if (vrec === v && mr.state === 'recording') mr.stop(); }, 12000); };
   try{
-    const AC = window.AudioContext || window.webkitAudioContext;
-    v.ctx = new AC(); const src = v.ctx.createMediaStreamSource(stream); v.an = v.ctx.createAnalyser(); v.an.fftSize = 512; src.connect(v.an);
+    const ctx = warmAudio(); if (!ctx) throw 0;
+    try { await ctx.resume(); } catch (e) {}
+    v.src = ctx.createMediaStreamSource(stream); v.an = ctx.createAnalyser(); v.an.fftSize = 512; v.src.connect(v.an);
     const buf = new Float32Array(v.an.fftSize);
+    let heard = false;
     const tick = () => {
       if (vrec !== v) return;
       v.an.getFloatTimeDomainData(buf);
       let sq = 0; for (let i = 0; i < buf.length; i++) sq += buf[i] * buf[i];
       const rms = Math.sqrt(sq / buf.length), now = Date.now();
+      if (rms > 0.0005) heard = true;                 // any signal at all → the meter works
+      if (!heard && now - v.t0 > 1500 && !v.manual){ manual(); setLive('Listening… tap the mic when done', true); }
       vrecBars(rms);
       if (rms > 0.025){ v.spoke = true; v.lastLoud = now; }
-      if ((v.spoke && now - v.lastLoud > 1400) || now - v.t0 > 12000 || (!v.spoke && now - v.t0 > 6000)){ if (mr.state === 'recording') mr.stop(); return; }
+      if (!v.manual && ((v.spoke && now - v.lastLoud > 1400) || now - v.t0 > 12000 || (!v.spoke && now - v.t0 > 6000))){ if (mr.state === 'recording') mr.stop(); return; }
       v.raf = requestAnimationFrame(tick);
     };
+    if (ctx.state !== 'running') manual();
     v.raf = requestAnimationFrame(tick);
-  }catch(e){ setTimeout(() => { if (vrec === v && mr.state === 'recording') mr.stop(); }, 8000); }
+  }catch(e){ manual(); }
   mr.start();
   setLive('Listening… tap the mic when done', true);
 }
@@ -1802,6 +1824,7 @@ $('iNext').onclick = () => { const I = state.ins; if (I.view === 'year') I.y++; 
 window.addEventListener('online', () => { state.online = true; loadAll(); });
 window.addEventListener('offline', () => { state.online = false; syncLabel(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg.url) loadAll(); });
+window.addEventListener('focus', () => { if (cfg.url && loadAll._failed){ loadAll._retried = false; loadAll(); } });   // back from a system pop-up
 
 /* ============ start ============ */
 (function start(){
