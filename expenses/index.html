@@ -334,6 +334,72 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .iobars .m span{font-size:11px;color:var(--muted);font-weight:600}
 .leg2{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
 .leg2 span{display:flex;align-items:center;gap:6px}.leg2 i{width:9px;height:9px;border-radius:3px}
+/* ---------- insights: Spending / Savings & debt / AI Coach ---------- */
+.modeseg{display:flex;width:100%;margin:0 0 14px}
+.modeseg button{flex:1;padding:9px 4px;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.modeseg button svg{flex:none}
+.wl-edit{font-size:12px;font-weight:700;color:#fff;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)}
+.wl-track{height:8px;border-radius:9px;background:rgba(0,0,0,.18);overflow:hidden;margin-top:14px}
+.wl-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mint),#fff)}
+.hero.behind .hero-amt .big{color:#ffd9d4}
+.wrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.wrow:first-child{border-top:0}
+.wrow .t{flex:1;min-width:0}
+.wrow .t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .t small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.wrow .v{text-align:right;font-weight:800;font-size:14.5px;letter-spacing:-.2px}
+.wrow .v small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.wrow .track{height:6px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:7px}
+.wrow .track i{display:block;height:100%;border-radius:9px}
+button.wrow{width:100%;text-align:left}
+.wtot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 2px;border-top:1px dashed var(--line);font-weight:700}
+.wtot b{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.eq{display:grid;grid-template-columns:1fr auto;gap:7px 0;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.eq b{padding-left:12px;text-align:right;color:var(--ink);font-weight:800}
+.eq .sm{font-size:11.5px;color:var(--muted);font-weight:600;grid-column:1/-1;margin-top:-5px}
+.eq .tot{padding-top:8px;border-top:1px solid var(--line)}
+.bigbar{height:12px;border-radius:9px;background:var(--bg2);overflow:hidden;margin:14px 0 6px}
+.bigbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.note{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:10px 0 0}
+.lever{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--g-soft);font-size:13px;font-weight:600;color:var(--ink2);margin-top:8px}
+.lever b{color:var(--ink)}
+.lever .li{flex:none;color:var(--g2);margin-top:1px}
+.kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis3 div{background:var(--bg2);border-radius:14px;padding:10px 10px}
+.kpis3 span{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.kpis3 b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.3px;margin-top:2px}
+.wform .wline{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.wform .wline:first-child{border-top:0}
+.wform input{min-width:0;border:0;background:var(--field);border-radius:11px;padding:10px 11px;font-size:16px;font-weight:600;outline:none}
+.wform .del{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--red);background:var(--red-soft)}
+.sheet .lead{font-size:13px;color:var(--muted);font-weight:500;margin:-4px 2px 12px;line-height:1.5}
+/* AI coach */
+.ai-hero{position:relative;overflow:hidden;border-radius:26px;padding:18px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,var(--h1) 0%,var(--h2) 40%,var(--h3) 100%);box-shadow:var(--shadow-lg)}
+.ai-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.25),rgba(255,255,255,0) 45%);pointer-events:none}
+.ai-hero > *{position:relative}
+.ai-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.ai-verdict{font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.35;margin:14px 0 12px}
+.ai-tips{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.12)}
+.ai-tips div{display:flex;gap:10px;font-size:13.5px;font-weight:500;line-height:1.45}
+.ai-tips i{flex:none;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:rgba(255,255,255,.2)}
+.ai-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:11.5px;opacity:.8;font-weight:600}
+.ai-foot button{color:#fff;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.fc{position:relative;height:14px;border-radius:9px;background:var(--bg2);margin:30px 0 8px}
+.fc .done{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.fc .pace{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:repeating-linear-gradient(135deg,rgba(var(--glow-rgb),.28) 0 6px,rgba(var(--glow-rgb),.12) 6px 12px)}
+.fc .mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:2px}
+.fc .mk span{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.fc .mk.r span{left:auto;right:0;transform:none}
+.fcl{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--muted)}
+.fcl span{display:flex;align-items:center;gap:6px}.fcl i{width:10px;height:10px;border-radius:3px}
+.habit{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.habit:first-of-type{border-top:0}
+.habit .hi{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--g-soft);color:var(--g2)}
+.habit .hi.warn{background:var(--amber-soft);color:var(--amber)}
+.habit .t{flex:1;min-width:0;font-size:13px;color:var(--muted);font-weight:500;line-height:1.4}
+.habit .t b{display:block;color:var(--ink);font-size:14px;font-weight:700}
+.datanote{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--amber);background:var(--amber-soft);padding:9px 12px;border-radius:12px;margin-top:12px}
 /* payment chips */
 .paychips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .paychips .pc-l{width:100%;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:2px 4px 0}
@@ -463,8 +529,9 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
   <!-- ================= INSIGHTS ================= -->
   <main class="view hide" id="v-insights">
     <header class="top"><div class="tleft"><a class="homeBig" href="../" aria-label="Shree home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></a><h1>Insights</h1></div><button class="iconbtn themeBtn" aria-label="Light or dark"></button></header>
-    <div class="periodbar">
-      <div class="seg"><button id="iMonth" class="on">Month</button><button id="iYear">Year</button></div>
+    <div class="seg modeseg" id="iMode"><button data-mode="spend" class="on">Spending</button><button data-mode="wealth">Savings &amp; debt</button><button data-mode="coach">AI Coach</button></div>
+    <div class="periodbar" id="iPeriod">
+      <div class="seg" id="iMY"><button id="iMonth" class="on">Month</button><button id="iYear">Year</button></div>
       <div class="pnav"><button id="iPrev" aria-label="Previous"></button><b id="iTitle">—</b><button id="iNext" aria-label="Next"></button></div>
     </div>
     <div id="insBody"></div>
@@ -749,6 +816,7 @@ async function loadAll(){
     state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS; if (Array.isArray(j.cards)) state.cards = j.cards;
     saveCache(); state.online = true; loadAll._retried = false; loadAll._failed = false; syncLabel(); render();
     repairCardPayments();
+    loadWealth();
   }catch(e){
     loadAll._failed = true;
     if (isNetErr(e) && !navigator.onLine){ state.online = false; syncLabel(); }
@@ -905,7 +973,7 @@ Object.assign(state, {
   tab: 'home', loading: false,
   hy: 0, hm: 0,                                            // home month
   act: { q: '', sort: 'new', from: '', to: '', preset: 'month', cat: '', kind: 'all' },
-  ins: { view: 'month', y: 0, m: 0 }
+  ins: { view: 'month', y: 0, m: 0, mode: LS.get('ol.insMode', 'spend') }
 });
 
 /* ============ rows (with swipe to delete) ============ */
@@ -1114,6 +1182,11 @@ function openRange(){
 /* ============ INSIGHTS ============ */
 function renderInsights(){
   const I = state.ins;
+  $('iMode').querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === I.mode));
+  $('iPeriod').classList.toggle('hide', I.mode === 'wealth');
+  $('iMY').classList.toggle('hide', I.mode === 'coach');
+  if (I.mode === 'wealth') return renderWealth();
+  if (I.mode === 'coach'){ if (I.view === 'year') I.view = 'month'; $('iTitle').textContent = `${MONTHS[I.m]} ${I.y}`; return renderCoach(); }
   $('iMonth').className = I.view === 'month' ? 'on' : ''; $('iYear').className = I.view === 'year' ? 'on' : '';
   $('iTitle').textContent = I.view === 'year' ? String(I.y) : `${MONTHS[I.m]} ${I.y}`;
   const [a, b] = I.view === 'year' ? [`${I.y}-01-01`, `${I.y}-12-31`] : monthRange(I.y, I.m);
@@ -1174,6 +1247,332 @@ function renderInsights(){
   }));
   $('csvBtn').onclick = () => downloadCSV(inRange(a, b), I.view === 'year' ? String(I.y) : `${I.y}-${pad(I.m + 1)}`);
 }
+/* ============ INSIGHTS → SAVINGS & DEBT ============
+   Everything here is typed in by hand (no AI). Saved in the Sheet's key-value store (app "ledger", key "wealth")
+   and on this phone, so it shows the same on every device.
+   plan  = what you meant to save each month, from a start month (add a line when the amount changed)
+   pots  = what you have actually saved right now (bank savings, FD, funds…)
+   fi    = 25× settings: monthly expenses (0 = auto from ledger), monthly saving for the projection (0 = plan), return %
+   debts = { name, total, paid, emi } — credit-card dues come from the ledger automatically */
+const W_DEF = { plan: [], pots: [], potsAt: '', fi: { monthly: 0, save: 0, ret: 5 }, debts: [] };
+let W = Object.assign({}, W_DEF, LS.get('ol.wealth', {}));
+async function loadWealth(){
+  if (!cfg.url) return;
+  try{
+    if (LS.get('ol.wealthDirty', false)) return saveWealth(true);          // edits made offline go up first
+    const v = ((await api('kv_list', { app: 'ledger' }, 20000)).items || {}).wealth;
+    if (v){ W = Object.assign({}, W_DEF, v); LS.set('ol.wealth', W); if (state.tab === 'insights' && state.ins.mode === 'wealth') renderInsights(); }
+  }catch(e){}
+}
+async function saveWealth(quiet){
+  W.at = Date.now(); LS.set('ol.wealth', W); LS.set('ol.wealthDirty', true);
+  try{ await api('kv_put', { app: 'ledger', items: [{ key: 'wealth', value: W }] }, 20000); LS.set('ol.wealthDirty', false); }
+  catch(e){ if (!quiet) toast(isNetErr(e) || e.message === 'TIMEOUT' ? 'Saved on this phone — syncs when online' : e.message); }
+}
+const curYM = () => todayStr().slice(0, 7);
+const ymAdd = (s, n) => { let [y, m] = s.split('-').map(Number); m += n - 1; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return `${y}-${pad(m + 1)}`; };
+const ymLabel = s => { const [y, m] = s.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; };
+const planSorted = () => W.plan.filter(p => p.from).slice().sort((x, y) => x.from.localeCompare(y.from));
+function planAmt(s){ let a = 0; planSorted().forEach(p => { if (p.from <= s) a = +p.amt || 0; }); return a; }
+function savingsGap(){
+  const plan = planSorted(); if (!plan.length) return null;
+  let should = 0, months = 0;
+  for (let s = plan[0].from; s <= curYM(); s = ymAdd(s, 1)){ should += planAmt(s); months++; }
+  const actual = W.pots.reduce((t, p) => t + (+p.amt || 0), 0);
+  return { start: plan[0].from, months, should, actual, gap: should - actual, now: planAmt(curYM()) };
+}
+function debtSummary(){
+  const list = W.debts.map(d => Object.assign({}, d, { total: +d.total || 0, paid: Math.min(+d.paid || 0, +d.total || 0) }));
+  const total = list.reduce((t, d) => t + d.total, 0), paid = list.reduce((t, d) => t + d.paid, 0);
+  const cc = cardList().filter(c => c.type === 'credit').map(c => ({ name: c.name, color: c.color, out: Math.max(0, cardOutstanding(c.name)) })).filter(c => c.out > 0);
+  const ccOut = cc.reduce((t, c) => t + c.out, 0);
+  return { list, total, paid, rem: total - paid, cc, ccOut, all: total - paid + ccOut };
+}
+function avgMonthlySpend(){
+  const sp = state.expenses.filter(isExp); if (!sp.length) return { v: 0, days: 0 };
+  const first = sp.reduce((m, e) => e.date < m ? e.date : m, sp[0].date);
+  const days = Math.max(1, dayDiff(first, todayStr()) + 1);
+  return { v: sum(sp) / days * 30.44, days };
+}
+function monthsToTarget(start, S, i, target){
+  let bal = start, n = 0;
+  while (bal < target && n < 1200){ bal = bal * (1 + i) + S; n++; }
+  return bal >= target ? n : null;
+}
+function fiCalc(g, d){
+  const auto = avgMonthlySpend(), manual = +W.fi.monthly > 0, monthly = manual ? +W.fi.monthly : auto.v;
+  const target = monthly * 12 * 25, nw = (g ? g.actual : W.pots.reduce((t, p) => t + (+p.amt || 0), 0)) - d.all;
+  const S = +W.fi.save > 0 ? +W.fi.save : (g ? g.now : 0), ret = +W.fi.ret || 0, i = ret / 1200;
+  const n = target ? monthsToTarget(nw, S, i, target) : null;
+  const n50 = target ? monthsToTarget(nw, S + 50, i, target) : null;
+  return { auto, manual, monthly, target, nw, S, ret, n, n50, pct: target ? Math.max(0, nw) / target : 0 };
+}
+const yrsTxt = n => { const y = Math.floor(n / 12), m = n % 12; return (y ? `${y} yr${y > 1 ? 's' : ''}` : '') + (m ? ` ${m} mo` : '') || '0 mo'; };
+const dateAfter = n => ymLabel(ymAdd(curYM(), n));
+
+function renderWealth(){
+  const g = savingsGap(), d = debtSummary(), f = fiCalc(g, d);
+  let html = '';
+  /* 1 — should have saved vs actually saved */
+  if (g){
+    const behind = g.gap > 0.5, pct = g.should ? Math.min(g.actual / g.should, 1) : 1;
+    const one = planSorted().length === 1;
+    html += `<section class="hero ${behind ? 'behind' : ''}">
+      <div class="hero-top"><span class="hero-lbl">Savings since ${ymLabel(g.start)}</span><button class="wl-edit" data-w="plan">Edit plan</button></div>
+      <div class="hero-amt"><span class="cur">${behind ? 'Short by' : 'Ahead by'}</span><span class="big num">${fmt0(Math.abs(g.gap))}</span></div>
+      <span class="hero-chip">${one ? `${g.months} months × ${fmt0(g.now)} OMR` : `${g.months} months · plan changed ${planSorted().length - 1}×`}</span>
+      <div class="wl-track"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>
+      <div class="hero-stats">
+        <div><span>Should have</span><b class="num">${fmt0(g.should)}</b></div>
+        <div><span>Actually saved</span><b class="num">${fmt0(g.actual)}</b></div>
+        <div><span>${behind ? 'Done' : 'On plan'}</span><b class="num">${Math.round(pct * 100)}%</b></div>
+      </div>
+    </section>`;
+    if (behind) html += `<div class="lever">${ico('trendUp', 18)}<span>To close the gap in 12 months, save <b class="num">${fmt0(g.now + g.gap / 12)}/month</b> (${fmt0(g.now)} plan + ${fmt0(g.gap / 12)} catch-up).</span></div>`;
+  } else {
+    html += `<div class="card"><div class="card-head"><h3>Savings plan</h3></div>
+      <p class="note" style="margin-top:0">Set when you started and how much you meant to save each month. The app then shows what you <b>should have saved</b> against what you <b>actually saved</b>.</p>
+      <button class="btn primary block" data-w="plan" style="margin-top:12px">Set savings plan</button></div>`;
+  }
+  /* 2 — where the savings are */
+  const potTot = W.pots.reduce((t, p) => t + (+p.amt || 0), 0);
+  html += `<div class="card"><div class="card-head"><h3>Actually saved</h3><button class="link" data-w="pots">Update</button></div>
+    ${W.pots.length ? W.pots.map(p => `<div class="wrow"><span class="t"><b>${esc(p.name || 'Savings')}</b></span><span class="v num">${fmt(+p.amt || 0)}</span></div>`).join('')
+      + `<div class="wtot"><span>Total</span><b class="num">${fmt(potTot)}</b></div>${W.potsAt ? `<p class="note">Updated ${shortDate(W.potsAt)} · update it whenever the balances change</p>` : ''}`
+      : `<p class="note" style="margin-top:0">Add what you have saved today — bank savings, FD, funds, gold, cash at home.</p>`}</div>`;
+  /* 3 — 25× financial freedom */
+  html += `<div class="card"><div class="card-head"><h3>Financial freedom · 25×</h3><button class="link" data-w="fi">Adjust</button></div>`;
+  if (!f.monthly) html += `<p class="note" style="margin-top:0">Log a few weeks of expenses, or type your monthly expenses under <b>Adjust</b>.</p></div>`;
+  else {
+    html += `<div class="eq">
+        <span>Monthly expenses</span><b class="num">${fmt0(f.monthly)}</b>
+        <span class="sm">${f.manual ? 'typed in by you' : `auto · average of ${f.auto.days} day${f.auto.days > 1 ? 's' : ''} logged${f.auto.days < 60 ? ' (rough until ~2 months)' : ''}`}</span>
+        <span>× 12 = yearly</span><b class="num">${fmt0(f.monthly * 12)}</b>
+        <span class="tot">× 25 = freedom target</span><b class="num tot">${fmt0(f.target)}</b>
+        <span>You have now (saved − debts)</span><b class="num ${f.nw < 0 ? 'up' : ''}">${f.nw < 0 ? '−' : ''}${fmt0(Math.abs(f.nw))}</b>
+      </div>
+      <div class="bigbar"><i style="width:${Math.max(f.pct * 100, f.pct > 0 ? 1.5 : 0).toFixed(1)}%"></i></div>
+      <div class="splitlbl"><span class="muted">${(f.pct * 100).toFixed(1)}% there</span><span class="num">${fmt0(Math.max(0, f.target - Math.max(0, f.nw)))} to go</span></div>
+      <div class="lever">${ico('cal', 18)}<span>${f.n !== null ? `At <b class="num">${fmt0(f.S)}/month</b> and ${f.ret}% a year: free in <b>${yrsTxt(f.n)}</b> (${dateAfter(f.n)}).` : `At <b class="num">${fmt0(f.S)}/month</b> you don’t reach the target within 100 years. Raise the monthly saving.`}</span></div>
+      ${f.n !== null && f.n50 !== null && f.n - f.n50 > 0 ? `<div class="lever">${ico('zap', 18)}<span>Save <b>50 more</b> a month → free <b>${yrsTxt(f.n - f.n50)}</b> sooner.</span></div>` : ''}
+      <div class="lever">${ico('trendDown', 18)}<span>Every <b>10 OMR</b> less spending a month cuts the target by <b class="num">3,000</b>.</span></div></div>`;
+  }
+  /* 4 — debts */
+  html += `<div class="card"><div class="card-head"><h3>Debts</h3><button class="link" data-w="debt">${ico('plus', 14, 2.6)} Add</button></div>`;
+  if (!d.list.length && !d.cc.length) html += `<p class="note" style="margin-top:0">No debts added. Tap <b>Add</b> for a loan or money you owe someone.</p></div>`;
+  else {
+    const pp = d.total ? d.paid / d.total : 0;
+    html += d.list.length ? `<div class="kpis3">
+        <div><span>Total borrowed</span><b class="num">${fmt0(d.total)}</b></div>
+        <div><span>Paid back</span><b class="num" style="color:var(--g1)">${fmt0(d.paid)}</b></div>
+        <div><span>Still owe</span><b class="num up">${fmt0(d.rem)}</b></div></div>
+      <div class="split" style="margin:12px 0 4px"><i style="width:${(pp * 100).toFixed(1)}%;background:var(--g1)"></i><i style="width:${(100 - pp * 100).toFixed(1)}%;background:var(--red);opacity:.75"></i></div>
+      <div class="splitlbl" style="margin-bottom:6px"><span class="muted">${Math.round(pp * 100)}% paid back</span></div>` : '';
+    html += d.list.map(x => {
+      const left = x.total - x.paid, p = x.total ? x.paid / x.total : 0, emi = +x.emi || 0;
+      const free = emi > 0 && left > 0 ? ` · free by ${dateAfter(Math.ceil(left / emi))}` : left <= 0 ? ' · cleared ✓' : '';
+      return `<button class="wrow" data-debt="${esc(x.id)}"><span class="t"><b>${esc(x.name || 'Debt')}</b><small class="num">Paid ${fmt0(x.paid)} of ${fmt0(x.total)}${emi ? ` · ${fmt0(emi)}/mo` : ''}${free}</small>
+        <div class="track"><i style="width:${(p * 100).toFixed(1)}%;background:${left <= 0 ? 'var(--g1)' : 'linear-gradient(90deg,var(--g1),var(--g2))'}"></i></div></span>
+        <span class="v num">${fmt0(Math.max(0, left))}<small>left</small></span></button>`;
+    }).join('');
+    html += d.cc.map(c => `<div class="wrow"><span class="ctile" style="width:34px;height:34px;border-radius:11px;background:${c.color}1f;color:${c.color}">${ico('wallet', 16)}</span>
+      <span class="t"><b>${esc(c.name)}</b><small>card dues · from your ledger</small></span><span class="v num">${fmt0(c.out)}<small>due</small></span></div>`).join('');
+    html += `<div class="wtot"><span>Total you owe now</span><b class="num up">${fmt0(d.all)}</b></div></div>`;
+  }
+  $('insBody').innerHTML = html;
+  $('insBody').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ({ plan: editPlan, pots: editPots, fi: editFI, debt: () => editDebt() })[b.dataset.w]());
+  $('insBody').querySelectorAll('[data-debt]').forEach(b => b.onclick = () => editDebt(b.dataset.debt));
+}
+const numIn = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? r3(n) : 0; };
+function sheetHead(t){ return `<div class="sheet-h"><h3>${t}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>`; }
+function editPlan(){
+  let rows = planSorted().map(p => Object.assign({}, p)); if (!rows.length) rows = [{ from: '2022-02', amt: 100 }];
+  const s = openSheet(sheetHead('Savings plan') + `<p class="lead">How much you meant to save each month, from when. If the amount changed later, add a line for the new amount and its start month.</p>
+    <div class="group wform" id="pRows"></div>
+    <div class="row-btns"><button class="btn" id="pAdd">${ico('plus', 16)} Amount changed</button><button class="btn primary" id="pSave">Save</button></div>`);
+  const draw = () => {
+    s.querySelector('#pRows').innerHTML = rows.map((r, i) => `<div class="wline"><input type="month" value="${esc(r.from)}" data-i="${i}" data-k="from" style="flex:1.3">
+      <input inputmode="decimal" value="${r.amt || ''}" placeholder="OMR / month" data-i="${i}" data-k="amt" style="flex:1">
+      ${rows.length > 1 ? `<button class="del" data-del="${i}">${ico('trash', 16)}</button>` : ''}</div>`).join('');
+    s.querySelectorAll('input').forEach(el => el.oninput = () => { rows[+el.dataset.i][el.dataset.k] = el.dataset.k === 'amt' ? numIn(el.value) : el.value; });
+    s.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { rows.splice(+b.dataset.del, 1); draw(); });
+  };
+  draw();
+  s.querySelector('#pAdd').onclick = () => { rows.push({ from: curYM(), amt: 0 }); draw(); };
+  s.querySelector('#pSave').onclick = () => {
+    const ok = rows.filter(r => /^\d{4}-\d{2}$/.test(r.from) && r.amt > 0);
+    if (!ok.length){ toast('Add a start month and an amount'); return; }
+    W.plan = ok; closeSheet(s); saveWealth(); renderInsights();
+  };
+}
+function editPots(){
+  let rows = W.pots.map(p => Object.assign({}, p)); if (!rows.length) rows = [{ name: 'Bank savings', amt: 0 }];
+  const s = openSheet(sheetHead('Actually saved') + `<p class="lead">Type today’s balance of each place you keep savings. Only money set aside counts — not your spending account.</p>
+    <div class="group wform" id="sRows"></div>
+    <div class="row-btns"><button class="btn" id="sAdd">${ico('plus', 16)} Add place</button><button class="btn primary" id="sSave">Save</button></div>`);
+  const draw = () => {
+    s.querySelector('#sRows').innerHTML = rows.map((r, i) => `<div class="wline"><input value="${esc(r.name)}" placeholder="e.g. Fixed deposit" data-i="${i}" data-k="name" style="flex:1.4">
+      <input inputmode="decimal" value="${r.amt || ''}" placeholder="OMR" data-i="${i}" data-k="amt" style="flex:1">
+      <button class="del" data-del="${i}">${ico('trash', 16)}</button></div>`).join('');
+    s.querySelectorAll('input').forEach(el => el.oninput = () => { rows[+el.dataset.i][el.dataset.k] = el.dataset.k === 'amt' ? numIn(el.value) : el.value; });
+    s.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { rows.splice(+b.dataset.del, 1); draw(); });
+  };
+  draw();
+  s.querySelector('#sAdd').onclick = () => { rows.push({ name: '', amt: 0 }); draw(); setTimeout(() => { const l = s.querySelectorAll('[data-k=name]'); if (l.length) l[l.length - 1].focus(); }, 30); };
+  s.querySelector('#sSave').onclick = () => {
+    W.pots = rows.filter(r => r.name.trim() || r.amt).map(r => ({ name: r.name.trim() || 'Savings', amt: r.amt })); W.potsAt = todayStr();
+    closeSheet(s); saveWealth(); renderInsights();
+  };
+}
+function editFI(){
+  const auto = avgMonthlySpend(), g = savingsGap();
+  const s = openSheet(sheetHead('25× settings') + `<p class="lead">Leave a box empty to use the automatic value.</p>
+    <div class="group">
+      <label class="field"><span>Monthly expenses (OMR)</span><input id="fM" inputmode="decimal" value="${+W.fi.monthly || ''}" placeholder="auto: ${fmt0(auto.v)} from your ledger"></label>
+      <label class="field"><span>Monthly saving for the projection (OMR)</span><input id="fS" inputmode="decimal" value="${+W.fi.save || ''}" placeholder="plan: ${fmt0(g ? g.now : 0)}"></label>
+      <label class="field"><span>Expected yearly return (%)</span><input id="fR" inputmode="decimal" value="${W.fi.ret ?? 5}" placeholder="e.g. 5 for an FD-like return"></label>
+    </div><button class="btn primary block" id="fSave" style="margin-top:14px">Save</button>`);
+  s.querySelector('#fSave').onclick = () => {
+    W.fi = { monthly: numIn(s.querySelector('#fM').value), save: numIn(s.querySelector('#fS').value), ret: numIn(s.querySelector('#fR').value) };
+    closeSheet(s); saveWealth(); renderInsights();
+  };
+}
+function editDebt(id){
+  const old = W.debts.find(x => x.id === id), d = Object.assign({ id: uid(), name: '', total: 0, paid: 0, emi: 0 }, old || {});
+  const s = openSheet(sheetHead(old ? esc(d.name || 'Debt') : 'Add debt') + `
+    <div class="group">
+      <label class="field"><span>Name</span><input id="dN" value="${esc(d.name)}" placeholder="e.g. Personal loan, borrowed from Ravi"></label>
+      <label class="field"><span>Total amount (OMR)</span><input id="dT" inputmode="decimal" value="${d.total || ''}"></label>
+      <label class="field"><span>Paid back so far (OMR)</span><input id="dP" inputmode="decimal" value="${d.paid || ''}"></label>
+      <label class="field"><span>Monthly payment / EMI (optional)</span><input id="dE" inputmode="decimal" value="${d.emi || ''}" placeholder="shows when you’ll be debt-free"></label>
+    </div>
+    ${old ? `<div class="group wform" style="margin-top:12px"><div class="wline"><input id="dPay" inputmode="decimal" placeholder="Record a payment (OMR)" style="flex:1"><button class="btn primary" id="dPayB" style="height:42px;padding:0 14px">Add</button></div></div>` : ''}
+    <div class="row-btns">${old ? `<button class="btn danger" id="dDel">${ico('trash', 16)} Delete</button>` : ''}<button class="btn primary" id="dSave">Save</button></div>`);
+  const commit = () => {
+    d.name = s.querySelector('#dN').value.trim(); d.total = numIn(s.querySelector('#dT').value); d.paid = numIn(s.querySelector('#dP').value); d.emi = numIn(s.querySelector('#dE').value);
+    if (!d.total){ toast('Enter the total amount'); return false; }
+    if (old) Object.assign(old, d); else W.debts.push(d);
+    closeSheet(s); saveWealth(); renderInsights(); return true;
+  };
+  s.querySelector('#dSave').onclick = commit;
+  if (old){
+    s.querySelector('#dPayB').onclick = () => { const v = numIn(s.querySelector('#dPay').value); if (!v) return; s.querySelector('#dP').value = r3(numIn(s.querySelector('#dP').value) + v); if (commit()) toast(`Payment of ${fmt(v)} recorded`); };
+    s.querySelector('#dDel').onclick = () => { W.debts = W.debts.filter(x => x.id !== d.id); closeSheet(s); saveWealth(); renderInsights(); toast('Debt deleted'); };
+  }
+}
+
+/* ============ INSIGHTS → AI COACH ============
+   Rule: the app does all the maths here; AI only writes the verdict and the 3 actions from these facts.
+   No AI key / offline → the same facts in plain wording (coachWords below). */
+const NEEDS = ['Rent', 'Utilities', 'Groceries', 'Transport', 'Car', 'Health & fitness', 'Personal care', 'Family support', 'Insurance', 'Education'];
+const isNeed = c => NEEDS.includes(c);
+const median = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+function coachFacts(y, m){
+  const [a, b] = monthRange(y, m), list = spendIn(a, b), total = sum(list), dim = +b.slice(8);
+  const isCur = curYM() === `${y}-${pad(m + 1)}`, elapsed = isCur ? +todayStr().slice(8) : dim;
+  const logged = new Set(list.map(e => e.date)).size;
+  const fixedT = c => ['Fixed', 'Annual'].includes(typeOf(c));            // rent, bills, family support… paid once a month
+  const proj = (l, c) => isCur && !fixedT(c) ? sum(l) / elapsed * dim : sum(l);
+  const pace = isCur && elapsed ? sum(list.filter(e => fixedT(e.category))) + sum(list.filter(e => !fixedT(e.category))) / elapsed * dim : total;
+  const [pa, pb] = m === 0 ? monthRange(y - 1, 11) : monthRange(y, m - 1);
+  const pList = spendIn(pa, pb), prev = sum(pList), pDays = daysCovered(pList, pa, pb), pDim = +pb.slice(8);
+  const scale = pDays && pDays < pDim ? pDim / pDays : 1;                   // a part-logged last month is scaled to a full month
+  const cur = Object.fromEntries(byCategory(list)), pv = Object.fromEntries(byCategory(pList));
+  const movers = Object.keys(cur).filter(c => !fixedT(c)).map(c => { const now = proj(list.filter(e => e.category === c), c), was = (pv[c] || 0) * scale;
+    return { c, now, was, diff: now - was, n: list.filter(e => e.category === c).length }; })
+    .sort((p, q) => pList.length ? q.diff - p.diff : q.now - p.now).filter(x => pList.length ? x.diff > 1 : true).slice(0, 3);
+  const small = list.filter(e => e.amount < 2), smallSum = sum(small);
+  const since = addDays(b < todayStr() ? b : todayStr(), -90);
+  const p75 = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length * .75)] : 0; };
+  const odd = list.filter(e => { const same = state.expenses.filter(x => isExp(x) && x.category === e.category && x.date >= since && x.id !== e.id).map(x => x.amount);
+    return same.length >= 4 && e.amount >= 5 && e.amount >= 2.5 * p75(same); }).sort((p, q) => q.amount - p.amount).slice(0, 4);
+  // Oman weekend = Fri + Sat
+  const days = []; for (let k = 0; k < elapsed; k++) days.push(addDays(a, k));
+  const wk = days.filter(d => [5, 6].includes(new Date(toUTC(d)).getUTCDay()));
+  const perDay = ds => ds.length ? sum(list.filter(e => ds.includes(e.date))) / ds.length : 0;
+  const wkend = perDay(wk), wday = perDay(days.filter(d => !wk.includes(d)));
+  const needs = sum(list.filter(e => isNeed(e.category))), wants = total - needs;
+  return { y, m, a, b, total, pace, isCur, elapsed, dim, logged, prev: prev * scale, prevPart: scale > 1, prevName: MONTHS[+pa.slice(5, 7) - 1],
+    movers, hasPrev: pList.length > 0, small: small.length, smallSum, smallPace: isCur ? smallSum / elapsed * dim : smallSum, odd,
+    wkend, wday, needs, wants, wantsYear: (isCur ? wants / elapsed * dim : wants) * 12,
+    budget: state.categories.filter(c => c.type !== 'Income').reduce((t, c) => t + (+c.budget || 0), 0) };
+}
+function coachWords(F){             // plain-wording fallback; the AI version replaces these with sharper text
+  const vs = F.hasPrev && F.prev ? Math.round((F.pace - F.prev) / F.prev * 100) : null, top = F.movers[0];
+  const verdict = F.isCur
+    ? `On pace for ${fmt0(F.pace)} OMR this month${vs !== null ? ` — ${Math.abs(vs)}% ${vs >= 0 ? 'more' : 'less'} than ${F.prevName}` : ''}.${top ? ` ${top.c} is the biggest driver.` : ''}`
+    : `You spent ${fmt0(F.total)} OMR${vs !== null ? `, ${Math.abs(vs)}% ${vs >= 0 ? 'more' : 'less'} than ${F.prevName}` : ''}.${top ? ` ${top.c} led the way.` : ''}`;
+  const tips = [];
+  if (top) tips.push(`${top.c}: ${top.n} entr${top.n > 1 ? 'ies' : 'y'}, ${fmt0(top.now)} OMR${F.isCur ? ' at this pace' : ''}. Set a cap of ${fmt0(Math.max(5, Math.round(top.was || top.now * .8)))} and check it weekly.`);
+  if (F.wday && F.wkend > F.wday * 1.4) tips.push(`Fri–Sat cost ${(F.wkend / F.wday).toFixed(1)}× a weekday. Plan weekend meals and outings in advance.`);
+  if (F.small >= 8) tips.push(`${F.small} small buys under 2 OMR add up to ${fmt(F.smallSum)}. Cut half of them → about ${fmt0(F.smallPace / 2 * 12)} OMR a year.`);
+  if (F.wants > F.needs * .6) tips.push(`Wants are ${Math.round(F.wants / F.total * 100)}% of spending. Bring it under 30% and move the difference to savings on salary day.`);
+  if (tips.length < 3) tips.push(`Move your savings on salary day, before spending starts — whatever is left at month-end tends to be spent.`);
+  return { verdict, tips: tips.slice(0, 3) };
+}
+function renderCoach(){
+  const I = state.ins, F = coachFacts(I.y, I.m);
+  if (!F.total){ $('insBody').innerHTML = `<div class="card">${emptyHtml('Nothing to review yet', 'Log expenses for this month and the coach will read them')}</div>`; return; }
+  const key = `${I.y}-${pad(I.m + 1)}`, saved = (LS.get('ol.coach', {}) || {})[key];
+  const W2 = saved && saved.words ? saved.words : coachWords(F);
+  let html = `<section class="ai-hero">
+    <div class="ai-top"><span class="ai-badge">${ico('sparkle', 14, 2.4)} AI COACH</span><span style="font-size:12px;font-weight:600;opacity:.8">${MONTHS_L[I.m]} review</span></div>
+    <div class="ai-verdict">${esc(W2.verdict)}</div>
+    <div class="ai-tips">${W2.tips.map((t, i) => `<div><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>
+    <div class="ai-foot"><span>${saved ? 'Written by AI · ' + new Date(saved.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Based on your ' + F.logged + ' logged day' + (F.logged > 1 ? 's' : '')}</span><button id="coachRun">${ico('sparkle', 13, 2.4)} ${saved ? 'Refresh' : 'Ask AI'}</button></div>
+  </section>`;
+  if (F.logged < 21) html += `<div class="datanote">${ico('cal', 16)} ${F.logged} day${F.logged > 1 ? 's' : ''} logged — patterns get reliable after 4–6 weeks.</div>`;
+  /* month-end forecast */
+  if (F.isCur){
+    const ref = Math.max(F.pace, F.prev, F.budget, 1) * 1.08, w = v => (v / ref * 100).toFixed(1);
+    html += `<div class="card"><div class="card-head"><h3>Month-end forecast</h3><span class="sub">day ${F.elapsed} of ${F.dim}</span></div>
+      <div class="fc"><span class="pace" style="width:${w(F.pace)}%"></span><span class="done" style="width:${w(F.total)}%"></span>
+        ${F.prev ? `<span class="mk" style="left:${w(F.prev)}%"><span>${F.prevName}${F.prevPart ? '*' : ''} ${fmt0(F.prev)}</span></span>` : ''}
+        ${F.budget ? `<span class="mk r" style="left:${w(F.budget)}%;background:var(--red)"><span style="color:var(--red)">Budget ${fmt0(F.budget)}</span></span>` : ''}</div>
+      <div class="fcl"><span><i style="background:var(--g2)"></i>Spent ${fmt0(F.total)}</span><span><i style="background:rgba(var(--glow-rgb),.3)"></i>On pace for ${fmt0(F.pace)}</span></div>
+      ${F.prevPart ? `<p class="note">* ${F.prevName} was only partly logged, so it is scaled up to a full month.</p>` : ''}</div>`;
+  }
+  /* where the money goes up */
+  if (F.movers.length) html += `<div class="card"><div class="card-head"><h3>${F.hasPrev ? 'Going up vs ' + F.prevName : 'Biggest spends'}</h3><span class="sub">${F.isCur ? 'month pace' : 'month total'}</span></div>
+    ${F.movers.map(x => `<div class="cbar">${ctile(x.c, 38)}<div class="mid"><div class="top"><span>${esc(x.c)}</span><span class="num">${fmt0(x.now)}${F.hasPrev ? ` <span class="up">+${fmt0(x.diff)}</span>` : ''}</span></div>
+      <div class="track"><div class="fill" style="width:${(Math.min(x.now / F.movers[0].now, 1) * 100).toFixed(1)}%;background:${catColor(x.c)}"></div></div></div></div>`).join('')}</div>`;
+  /* habits */
+  const nw = F.needs + F.wants || 1;
+  html += `<div class="card"><div class="card-head"><h3>Your habits</h3></div>
+    <div class="habit"><span class="hi ${F.small >= 8 ? 'warn' : ''}">${ico('receipt', 18)}</span><span class="t"><b>${F.small} small buys under 2 OMR</b>${fmt(F.smallSum)} OMR so far${F.isCur ? ` · ${fmt0(F.smallPace)} at this pace` : ''}</span></div>
+    ${F.wday ? `<div class="habit"><span class="hi ${F.wkend > F.wday * 1.4 ? 'warn' : ''}">${ico('cal', 18)}</span><span class="t"><b>Fri–Sat: ${fmt(F.wkend)} a day</b>vs ${fmt(F.wday)} on weekdays (${(F.wkend / F.wday).toFixed(1)}×)</span></div>` : ''}
+    <div class="habit" style="display:block"><div style="display:flex;gap:12px;align-items:center"><span class="hi">${ico('pie', 18)}</span><span class="t"><b>Needs ${Math.round(F.needs / nw * 100)}% · Wants ${Math.round(F.wants / nw * 100)}%</b>needs = rent, bills, groceries, transport, health…</span></div>
+      <div class="split" style="margin:10px 0 0"><i style="width:${(F.needs / nw * 100).toFixed(1)}%;background:var(--g1)"></i><i style="width:${(F.wants / nw * 100).toFixed(1)}%;background:var(--amber)"></i></div></div>
+  </div>`;
+  /* odd spends */
+  if (F.odd.length) html += `<div class="card list"><div class="card-head" style="padding:10px 10px 0"><h3>Unusual spends</h3><span class="sub">well above your normal</span></div>
+    ${F.odd.map(e => `<div class="row" style="pointer-events:none">${ctile(e.category)}<span class="t"><div class="d">${esc(e.description || e.category)}</div><div class="c">${shortDate(e.date)} · ${esc(e.category)}</div></span><span class="a"><b class="num">${fmt(e.amount)}</b></span></div>`).join('')}</div>`;
+  /* link to 25× */
+  html += `<div class="card"><div class="card-head"><h3>Freedom impact</h3><button class="link" id="toWealth">25× view ${ico('chevR', 14, 2.6)}</button></div>
+    <div class="lever" style="margin-top:0">${ico('star', 18)}<span>Your wants at this rate cost <b class="num">${fmt0(F.wantsYear)}</b> a year — that needs <b class="num">${fmt0(F.wantsYear * 25)}</b> of your freedom target. Every 10 OMR/month you cut removes 3,000.</span></div></div>`;
+  $('insBody').innerHTML = html;
+  $('toWealth').onclick = () => { state.ins.mode = 'wealth'; LS.set('ol.insMode', 'wealth'); renderInsights(); window.scrollTo(0, 0); };
+  $('coachRun').onclick = () => askCoach(F, key);
+}
+async function askCoach(F, key){
+  const b = $('coachRun'); b.disabled = true; b.innerHTML = 'Reading…';
+  const facts = {                    // totals only — no descriptions, notes or card names leave the phone
+    month: MONTHS_L[F.m] + ' ' + F.y, daysLogged: F.logged, dayOfMonth: F.elapsed, daysInMonth: F.dim,
+    spent: r3(F.total), pace: r3(F.pace), lastMonth: r3(F.prev), budget: F.budget,
+    byCategory: byCategory(spendIn(F.a, F.b)).map(([c, v]) => [c, r3(v)]),
+    movers: F.movers.map(x => ({ cat: x.c, now: r3(x.now), was: r3(x.was), entries: x.n })),
+    smallBuys: { count: F.small, total: r3(F.smallSum) }, weekendPerDay: r3(F.wkend), weekdayPerDay: r3(F.wday),
+    needs: r3(F.needs), wants: r3(F.wants) };
+  try{
+    const j = await api('coach', { facts }, 45000);
+    const all = LS.get('ol.coach', {}) || {}; all[key] = { words: { verdict: j.verdict, tips: (j.tips || []).slice(0, 3) }, at: Date.now() };
+    LS.set('ol.coach', all); renderCoach();
+  }catch(e){
+    b.disabled = false; b.innerHTML = ico('sparkle', 13, 2.4) + ' Ask AI';
+    toast(/unknown action|coach/i.test(e.message) ? 'AI coach needs the Apps Script update' : isNetErr(e) ? 'You are offline' : e.message);
+  }
+}
+
 function downloadCSV(list, stem){
   const rows = [['Date','Kind','Amount (OMR)','Category','Type','Description','Payment','Spoken text']]
     .concat(list.slice().sort((x, y) => x.date.localeCompare(y.date)).map(e => [e.date, isInc(e) ? 'Income' : isTx(e) ? 'Card payment' : 'Expense', e.amount.toFixed(3), e.category, typeOf(e.category), e.description, payLabel(e.payment), e.raw || '']));
@@ -1817,6 +2216,10 @@ $('q').addEventListener('input', e => { state.act.q = e.target.value; renderActi
 $('qClear').onclick = ev => { ev.preventDefault(); state.act.q = ''; $('q').value = ''; renderActivity(); };
 $('sort').onchange = e => { state.act.sort = e.target.value; renderActivity(); };
 $('rangeBtn').onclick = openRange;
+$('iMode').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  state.ins.mode = b.dataset.mode; LS.set('ol.insMode', b.dataset.mode); renderInsights(); window.scrollTo(0, 0);
+  if (b.dataset.mode === 'wealth') loadWealth();
+});
 $('iMonth').onclick = () => { state.ins.view = 'month'; renderInsights(); };
 $('iYear').onclick = () => { state.ins.view = 'year'; renderInsights(); };
 $('iPrev').onclick = () => { const I = state.ins; if (I.view === 'year') I.y--; else if (--I.m < 0){ I.m = 11; I.y--; } renderInsights(); };
