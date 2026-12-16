@@ -1569,7 +1569,7 @@ async function askCoach(F, key){
     LS.set('ol.coach', all); renderCoach();
   }catch(e){
     b.disabled = false; b.innerHTML = ico('sparkle', 13, 2.4) + ' Ask AI';
-    toast(/unknown action|coach/i.test(e.message) ? 'AI coach needs the Apps Script update' : isNetErr(e) ? 'You are offline' : e.message);
+    toast(/unknown action/i.test(e.message) ? 'Script not updated yet — Deploy → New version' : isNetErr(e) ? 'You are offline' : 'AI: ' + e.message);
   }
 }
 
