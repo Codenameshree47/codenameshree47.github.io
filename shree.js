@@ -7,9 +7,15 @@
   function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 
+  function applyAccent(a){
+    var glass = !!a && a.indexOf('glass') === 0, tint = glass && a.length > 6 ? a.slice(6) : '';
+    if (a === 'blue' || glass) d.setAttribute('data-accent', 'blue'); else d.removeAttribute('data-accent');
+    if (glass) d.setAttribute('data-skin', 'glass'); else d.removeAttribute('data-skin');
+    if (tint) d.setAttribute('data-tint', tint); else d.removeAttribute('data-tint');
+  }
   // theme + colour before the page paints
   var t = get('ol.theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-  var ac = get('ol.accent'); if (ac === 'blue' || ac === 'glass') d.setAttribute('data-accent', 'blue'); if (ac === 'glass') d.setAttribute('data-skin', 'glass');
+  applyAccent(get('ol.accent'));
 
   function cfg(){ try { return JSON.parse(get('ol.cfg') || '{}') || {}; } catch (e) { return {}; } }
   function saveCfg(c){ set('ol.cfg', JSON.stringify(c)); }
@@ -106,14 +112,25 @@
     document.dispatchEvent(new Event('shree:theme'));
   }
   function setAccent(a){
-    if (a === 'blue' || a === 'glass') d.setAttribute('data-accent', 'blue'); else d.removeAttribute('data-accent');
-    if (a === 'glass') d.setAttribute('data-skin', 'glass'); else d.removeAttribute('data-skin');
+    applyAccent(a);
     set('ol.accent', a);
     document.dispatchEvent(new Event('shree:theme'));
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', function(){ document.dispatchEvent(new Event('shree:theme')); });
 
-  window.Shree = { home: HOME, markOpen: markOpen, rememberPin: rememberPin, pinMatches: pinMatches,
+  /* colour choices: plain Green/Blue, and the Glass family (glass.css) — "glass" = blue glass, "glass-x" = x glass */
+  var THEMES = [
+    { id: 'green', name: 'Green', dot: 'linear-gradient(145deg,#34b388,#06402f)' },
+    { id: 'blue', name: 'Blue', dot: 'linear-gradient(145deg,#5aa2ff,#0a2462)' },
+    { id: 'glass', name: 'Blue glass', dot: 'linear-gradient(150deg,#fff 0%,#c9d8ff 42%,#2c5df2 100%)' },
+    { id: 'glass-emerald', name: 'Emerald glass', dot: 'linear-gradient(150deg,#fff 0%,#c6eedc 42%,#11a06c 100%)' },
+    { id: 'glass-violet', name: 'Violet glass', dot: 'linear-gradient(150deg,#fff 0%,#dcd1ff 42%,#6c47f2 100%)' },
+    { id: 'glass-graphite', name: 'Graphite glass', dot: 'linear-gradient(150deg,#fff 0%,#d8dce3 42%,#323a49 100%)' },
+    { id: 'glass-rose', name: 'Rose glass', dot: 'linear-gradient(150deg,#fff 0%,#ffd1db 42%,#e84c6c 100%)' },
+    { id: 'glass-ocean', name: 'Ocean glass', dot: 'linear-gradient(150deg,#fff 0%,#c8eef5 42%,#0f95b1 100%)' }
+  ];
+  function accentNow(){ var a = get('ol.accent') || 'green'; return THEMES.some(function (t) { return t.id === a; }) ? a : 'green'; }
+  window.Shree = { themes: THEMES, accentNow: accentNow, home: HOME, markOpen: markOpen, rememberPin: rememberPin, pinMatches: pinMatches,
     faceAvailable: faceAvailable, faceOn: faceOn, faceOff: faceOff, faceEnable: faceEnable, faceUnlock: faceUnlock, cfg: cfg, saveCfg: saveCfg, isLocked: isLocked, api: api, lock: lock,
     isDark: isDark, setTheme: setTheme, setAccent: setAccent, get: get, set: set };
 })();

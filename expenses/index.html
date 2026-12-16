@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f5f3">
 <meta name="color-scheme" content="light dark">
-<script>/* apply saved theme before paint */try{var t=localStorage.getItem("ol.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var a=localStorage.getItem("ol.accent");if(a==="blue"||a==="glass")document.documentElement.setAttribute("data-accent","blue");if(a==="glass")document.documentElement.setAttribute("data-skin","glass");}catch(e){}</script>
+<script>/* apply saved theme before paint */try{var t=localStorage.getItem("ol.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <script src="../shree.js"></script>
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
@@ -453,6 +453,8 @@ button.wrow{width:100%;text-align:left}
   --bg:#070b14; --bg2:#0e1524; --card:#111a2b; --line:#1d2840; --field:#0c1220; --ink:#e9eef8; --ink2:#c0cadb; --muted:#8792a8; --g-soft:#132242; --glass:rgba(14,21,36,.74);
 }
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.swatches.cgrid .swatch{justify-content:flex-start}
 .swatch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 6px;border-radius:12px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--muted);border:2px solid transparent}
 .swatch i{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .swatch.on{color:var(--ink);border-color:var(--g1);background:var(--card)}
@@ -1587,7 +1589,7 @@ function downloadCSV(list, stem){
 /* ============ SETTINGS ============ */
 function renderSettings(){
   const theme = document.documentElement.getAttribute('data-theme') || 'system';
-  const accent = document.documentElement.getAttribute('data-skin') === 'glass' ? 'glass' : document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
+  const accent = Shree.accentNow();
   $('setBody').innerHTML = `
     <div class="group-t">Connection</div>
     <div class="group"><div class="status ${state.aiReady === null ? '' : 'ok'}" style="border-top:0">${state.aiReady === true ? '✓ Connected · AI key found' : state.aiReady === false ? '✓ Connected · basic reader only (no AI key)' : '✓ Connected to your Google Sheet'}<br><span class="muted" style="font-weight:500">URL, PIN, auto-lock, theme and colour are set on the Shree home screen.</span></div></div>
@@ -1605,12 +1607,8 @@ function renderSettings(){
     ${cardsSection()}
 
     <div class="group-t">Appearance</div>
-    <div class="group"><div class="srow"><span>Colour</span>
-      <div class="swatches" id="sAccent">
-        <button class="swatch ${accent === 'green' ? 'on' : ''}" data-a="green"><i style="background:linear-gradient(145deg,#34b388,#06402f)"></i>Green</button>
-        <button class="swatch ${accent === 'blue' ? 'on' : ''}" data-a="blue"><i style="background:linear-gradient(145deg,#5aa2ff,#0a2462)"></i>Blue</button>
-        <button class="swatch ${accent === 'glass' ? 'on' : ''}" data-a="glass"><i style="background:linear-gradient(150deg,#ffffff 0%,#c9d8ff 45%,#2c5df2 100%)"></i>Glass</button>
-      </div></div>
+    <div class="group"><div class="srow" style="flex-direction:column;align-items:stretch"><span>Colour</span>
+      <div class="swatches cgrid" id="sAccent">${Shree.themes.map(t => `<button class="swatch ${accent === t.id ? 'on' : ''}" data-a="${t.id}"><i style="background:${t.dot}"></i>${t.name}</button>`).join('')}</div></div>
       <div class="srow"><span>Theme</span>
       <div class="seg" id="sTheme">${['system','light','dark'].map(t => `<button data-t="${t}" class="${theme === t ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div></div>
 
@@ -2174,10 +2172,7 @@ function paintTheme(){
   document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (d ? '#08100c' : '#f2f5f3'));
 }
 function setAccent(a){
-  const r = document.documentElement;
-  if (a === 'blue' || a === 'glass') r.setAttribute('data-accent', 'blue'); else r.removeAttribute('data-accent');
-  if (a === 'glass') r.setAttribute('data-skin', 'glass'); else r.removeAttribute('data-skin');
-  try{ localStorage.setItem('ol.accent', a); }catch(e){}
+  Shree.setAccent(a);
   paintTheme();
 }
 function setTheme(t){
