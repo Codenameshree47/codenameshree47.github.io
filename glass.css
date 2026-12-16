@@ -1,0 +1,144 @@
+/* =====================================================================
+   Shree — GLASS theme (Settings → Colour → Glass)
+   Loaded by every page; does nothing unless <html data-skin="glass">.
+   Palette  Periwinkle #E8EEFC · Frost rgba(255,255,255,.7) · Navy ink #0B1638
+            Glass blue #2A5CF0 (gloss #4F8BFF → #2240D6) · Mist #6A7799 · Night #060B1D
+   Corners  hero 20 · cards 16 · tiles/inputs 12 · chips 10 (less round = calmer, more premium)
+   Rule     one bold thing per screen — the glossy blue hero. Everything else is quiet frost.
+   ===================================================================== */
+
+/* ---------- tokens (both variable sets: --x for Home/Ledger, --s-x for Workout/Cards) ---------- */
+:root[data-skin="glass"]{
+  --gx-ink:#0b1638; --gx-ink2:#2e3d66; --gx-muted:#6a7799;
+  --gx-surface:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.52));
+  --gx-solid:rgba(255,255,255,.62); --gx-edge:rgba(255,255,255,.9); --gx-sunk:rgba(214,225,250,.7);
+  --gx-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 28px rgba(44,72,170,.10);
+  --gx-blur:blur(18px) saturate(160%);
+  --gx-gloss:linear-gradient(180deg,#4f8bff 0%,#2a5cf0 55%,#2240d6 100%);
+  --gx-gloss-shadow:0 10px 24px rgba(37,84,240,.36),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(10,30,140,.22);
+  --gx-hero:linear-gradient(140deg,#5b97ff 0%,#2c5df2 48%,#1c33bf 100%);
+  --gx-bar:rgba(244,247,255,.86);
+  --gx-orb:linear-gradient(150deg,rgba(255,255,255,.55),rgba(160,185,255,.25)); --gx-orb-edge:rgba(255,255,255,.75);
+  --gx-page:radial-gradient(60% 40% at 100% 0%,rgba(150,180,255,.45),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(170,195,255,.5),transparent 70%),#e8eefc;
+
+  /* Home + OMR Ledger */
+  --bg:#e8eefc; --bg2:var(--gx-sunk); --card:var(--gx-solid); --line:var(--gx-edge); --field:rgba(255,255,255,.7);
+  --ink:var(--gx-ink); --ink2:var(--gx-ink2); --muted:var(--gx-muted);
+  --g1:#3b7bff; --g2:#2251e6; --g3:#1934b8; --g-soft:rgba(59,123,255,.12); --mint:#bcd3ff;
+  --h1:#6aa5ff; --h2:#2a5cf0; --h3:#1a2fb0; --halo:rgba(255,255,255,.3); --glow-rgb:37,84,240; --glow-lg:rgba(37,72,220,.32);
+  --glass:var(--gx-bar); --glass-line:rgba(255,255,255,.95); --shadow:var(--gx-shadow); --r:16px;
+  /* Workout + SC Cards */
+  --s-bg:#e8eefc; --s-bg2:var(--gx-sunk); --s-card:var(--gx-solid); --s-line:var(--gx-edge); --s-field:rgba(255,255,255,.7);
+  --s-ink:var(--gx-ink); --s-ink2:var(--gx-ink2); --s-muted:var(--gx-muted); --s-soft:rgba(59,123,255,.12);
+  --s-g1:#3b7bff; --s-g2:#2251e6; --s-g3:#1934b8; --s-mint:#bcd3ff; --s-h1:#6aa5ff; --s-h2:#2a5cf0; --s-h3:#1a2fb0; --s-glow:37,84,240;
+  --s-shadow:var(--gx-shadow);
+}
+@media (prefers-color-scheme: dark){ :root[data-skin="glass"]:not([data-theme="light"]){
+  --gx-ink:#eaf0ff; --gx-ink2:#c3cdea; --gx-muted:#8b97bd;
+  --gx-surface:linear-gradient(180deg,rgba(34,48,96,.6),rgba(18,27,58,.5));
+  --gx-solid:rgba(22,32,66,.6); --gx-edge:rgba(255,255,255,.08); --gx-sunk:rgba(30,42,82,.55);
+  --gx-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 30px rgba(0,0,0,.35);
+  --gx-hero:linear-gradient(140deg,#4a86f5 0%,#2550de 48%,#16289c 100%);
+  --gx-bar:rgba(14,22,50,.88);
+  --gx-orb:linear-gradient(150deg,rgba(90,130,255,.22),rgba(40,60,140,.08)); --gx-orb-edge:rgba(140,170,255,.18);
+  --gx-page:radial-gradient(60% 40% at 100% 0%,rgba(50,80,190,.35),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(40,70,170,.3),transparent 70%),#060b1d;
+  --bg:#060b1d; --field:rgba(10,17,40,.6); --glass-line:rgba(255,255,255,.1); --g-soft:rgba(80,130,255,.16);
+  --red-soft:rgba(214,69,61,.16); --amber-soft:rgba(201,138,22,.16);
+  --s-bg:#060b1d; --s-field:rgba(10,17,40,.6); --s-soft:rgba(80,130,255,.16);
+} }
+:root[data-skin="glass"][data-theme="dark"]{
+  --gx-ink:#eaf0ff; --gx-ink2:#c3cdea; --gx-muted:#8b97bd;
+  --gx-surface:linear-gradient(180deg,rgba(34,48,96,.6),rgba(18,27,58,.5));
+  --gx-solid:rgba(22,32,66,.6); --gx-edge:rgba(255,255,255,.08); --gx-sunk:rgba(30,42,82,.55);
+  --gx-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 30px rgba(0,0,0,.35);
+  --gx-hero:linear-gradient(140deg,#4a86f5 0%,#2550de 48%,#16289c 100%);
+  --gx-bar:rgba(14,22,50,.88);
+  --gx-orb:linear-gradient(150deg,rgba(90,130,255,.22),rgba(40,60,140,.08)); --gx-orb-edge:rgba(140,170,255,.18);
+  --gx-page:radial-gradient(60% 40% at 100% 0%,rgba(50,80,190,.35),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(40,70,170,.3),transparent 70%),#060b1d;
+  --bg:#060b1d; --field:rgba(10,17,40,.6); --glass-line:rgba(255,255,255,.1); --g-soft:rgba(80,130,255,.16);
+  --red-soft:rgba(214,69,61,.16); --amber-soft:rgba(201,138,22,.16);
+  --s-bg:#060b1d; --s-field:rgba(10,17,40,.6); --s-soft:rgba(80,130,255,.16);
+}
+
+/* ---------- page: soft periwinkle with two frosted orbs ---------- */
+:root[data-skin="glass"]{background:var(--gx-page);background-attachment:fixed;background-repeat:no-repeat;min-height:100%}
+:root[data-skin="glass"] body{background:transparent!important}
+:root[data-skin="glass"] body::before,:root[data-skin="glass"] body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;
+  background:var(--gx-orb);border:1.5px solid var(--gx-orb-edge);box-shadow:inset 0 -12px 30px rgba(90,120,230,.14)}
+:root[data-skin="glass"] body::before{width:300px;height:300px;left:-170px;top:-150px}
+:root[data-skin="glass"] body::after{width:190px;height:190px;right:-95px;top:120px}
+
+/* ---------- shared: sentence-case section labels (no shouting caps) ---------- */
+:root[data-skin="glass"] :is(.group-t,[data-hub] h2,[data-page="cards"] .cal h2){text-transform:none!important;letter-spacing:-.1px!important;font-size:14px!important;color:var(--gx-ink2)!important}
+
+/* =====================================================================
+   OMR LEDGER
+   ===================================================================== */
+:root[data-skin="glass"][data-page="ledger"] :is(.card,.group,.kpi,.search,.chip,.iconbtn,.syncpill,.pv,.composer,.typebar,.cc,.ccstats div,.cclist){
+  background:var(--gx-surface);border:1px solid var(--gx-edge);box-shadow:var(--gx-shadow);backdrop-filter:var(--gx-blur);-webkit-backdrop-filter:var(--gx-blur)}
+:root[data-skin="glass"][data-page="ledger"] :is(.card,.group){border-radius:16px}
+:root[data-skin="glass"][data-page="ledger"] :is(.kpi,.cc,.pv,.composer,.typebar,.cclist){border-radius:14px}
+:root[data-skin="glass"][data-page="ledger"] :is(.search,.btn,.row,.row-wrap,.ccstats div,.iconbtn,.ctile,.homeBig){border-radius:12px}
+:root[data-skin="glass"][data-page="ledger"] :is(.chip,.swatch){border-radius:10px}
+:root[data-skin="glass"][data-page="ledger"] .row{background:transparent}
+:root[data-skin="glass"][data-page="ledger"] :is(.hero,.ai-hero,.welcome){border-radius:20px;border:1px solid rgba(255,255,255,.35);background:var(--gx-hero);
+  box-shadow:0 18px 40px rgba(37,72,220,.30),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="ledger"] :is(.hero,.ai-hero)::before{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 60%)}
+:root[data-skin="glass"][data-page="ledger"] :is(.hero-stats,.ai-tips){border-radius:12px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+:root[data-skin="glass"][data-page="ledger"] :is(.hero-chip,.ai-badge,.trial,.wl-edit,.ai-foot button){border-radius:8px}
+:root[data-skin="glass"][data-page="ledger"] :is(.btn.primary,.fab){background:var(--gx-gloss);box-shadow:var(--gx-gloss-shadow)}
+:root[data-skin="glass"][data-page="ledger"] .btn:not(.primary):not(.danger){background:var(--gx-surface);border:1px solid var(--gx-edge);box-shadow:var(--gx-shadow)}
+:root[data-skin="glass"][data-page="ledger"] .seg{border-radius:12px;background:var(--gx-sunk);border:1px solid var(--gx-edge);box-shadow:inset 0 1px 2px rgba(40,70,160,.08)}
+:root[data-skin="glass"][data-page="ledger"] .seg button{border-radius:9px}
+:root[data-skin="glass"][data-page="ledger"] .seg button.on{color:#fff;background:var(--gx-gloss);box-shadow:0 6px 14px rgba(37,84,240,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="ledger"] .tabbar{border-radius:18px;background:var(--gx-bar);border:1px solid var(--glass-line);
+  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 14px 34px rgba(44,72,170,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+:root[data-skin="glass"][data-page="ledger"] .tab.on{position:relative}
+:root[data-skin="glass"][data-page="ledger"] .tab.on::before{content:"";position:absolute;inset:9px 10px;border-radius:12px;background:var(--g-soft);z-index:-1}
+:root[data-skin="glass"][data-page="ledger"] .scrim{background:rgba(20,32,80,.28)}
+:root[data-skin="glass"][data-page="ledger"] .sheet{border-radius:20px 20px 0 0;background:var(--gx-bar);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border-top:1px solid var(--glass-line)}
+
+/* =====================================================================
+   SHREE HOME (lock screen + app tiles)
+   ===================================================================== */
+:root[data-skin="glass"][data-hub] :is(.tile:not(.soon),.ib,.group,.setbox summary){background:var(--gx-surface);border:1px solid var(--gx-edge);box-shadow:var(--gx-shadow);
+  backdrop-filter:var(--gx-blur);-webkit-backdrop-filter:var(--gx-blur)}
+:root[data-skin="glass"][data-hub] .tile{border-radius:16px}
+:root[data-skin="glass"][data-hub] :is(.group,.setbox summary,.setbox[open] summary){border-radius:16px}
+:root[data-skin="glass"][data-hub] :is(.ib,.sgear,.ticon,.avatar){border-radius:12px}
+:root[data-skin="glass"][data-hub] .ticon{box-shadow:0 10px 22px rgba(37,84,240,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-hub] .tile.soon{border-radius:16px;border:1.5px dashed rgba(106,119,153,.35)}
+:root[data-skin="glass"][data-hub] .lock{background:var(--gx-hero)}
+:root[data-skin="glass"][data-hub] .lmark{border-radius:20px}
+:root[data-skin="glass"][data-hub] :is(.lfield,.lbtn,.lface){border-radius:12px}
+
+/* =====================================================================
+   WORKOUT
+   ===================================================================== */
+:root[data-skin="glass"][data-page="workout"] :is(.cal,.kpi,.chartbox,.tablebox,.goalrow,.logrow,.goalform,.ex,.block,.rule,section.ref){
+  background:var(--gx-surface);border:1px solid var(--gx-edge);box-shadow:var(--gx-shadow);border-radius:16px;backdrop-filter:var(--gx-blur);-webkit-backdrop-filter:var(--gx-blur)}
+:root[data-skin="glass"][data-page="workout"] .kpi{border-radius:14px}
+:root[data-skin="glass"][data-page="workout"] .masthead{border-radius:20px;background:var(--gx-hero);border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px rgba(37,72,220,.30),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="workout"] .fact{border-radius:8px}
+:root[data-skin="glass"][data-page="workout"] .eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
+:root[data-skin="glass"][data-page="workout"] .tabs{border-radius:12px;background:var(--gx-sunk);border:1px solid var(--gx-edge)}
+:root[data-skin="glass"][data-page="workout"] .tab{border-radius:9px}
+:root[data-skin="glass"][data-page="workout"] .tab[aria-selected="true"]{color:#fff;background:var(--gx-gloss);box-shadow:0 6px 14px rgba(37,84,240,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="workout"] :is(.cell,.mnav,.day,.btn,.gbtn){border-radius:10px}
+:root[data-skin="glass"][data-page="workout"] :is(.btn,.gbtn,.day){background:var(--gx-surface);border-color:var(--gx-edge)}
+:root[data-skin="glass"][data-page="workout"] .save{border-radius:12px;background:var(--gx-gloss);box-shadow:var(--gx-gloss-shadow)}
+:root[data-skin="glass"][data-page="workout"] .strip{background:var(--gx-bar);border-bottom-color:var(--gx-edge)}
+
+/* =====================================================================
+   SC CARDS
+   ===================================================================== */
+:root[data-skin="glass"][data-page="cards"] header .wrap{border-radius:20px;background:var(--gx-hero);border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px rgba(37,72,220,.30),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="cards"] .stats{border-radius:12px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+:root[data-skin="glass"][data-page="cards"] :is(.homeln,.theme){border-radius:8px}
+:root[data-skin="glass"][data-page="cards"] :is(.card,.day,.tabs button,.chip,.search input){background:var(--gx-surface);border-color:var(--gx-edge);box-shadow:var(--gx-shadow);backdrop-filter:var(--gx-blur);-webkit-backdrop-filter:var(--gx-blur)}
+:root[data-skin="glass"][data-page="cards"] .card{border-radius:16px}
+:root[data-skin="glass"][data-page="cards"] :is(.day,.box,.btn,.tabs button,.search input){border-radius:12px}
+:root[data-skin="glass"][data-page="cards"] .chip{border-radius:10px}
+:root[data-skin="glass"][data-page="cards"] .day.done{background:rgba(59,123,255,.14)}
+:root[data-skin="glass"][data-page="cards"] :is(.tabs button[aria-pressed=true],.chip[aria-pressed=true],.btn.k){color:#fff;background:var(--gx-gloss);border-color:transparent;box-shadow:0 6px 14px rgba(37,84,240,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="cards"] .tools{background:var(--gx-bar)}

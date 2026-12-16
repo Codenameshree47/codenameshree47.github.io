@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="ledger">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f5f3">
 <meta name="color-scheme" content="light dark">
-<script>/* apply saved theme before paint */try{var t=localStorage.getItem("ol.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var a=localStorage.getItem("ol.accent");if(a==="blue")document.documentElement.setAttribute("data-accent","blue");}catch(e){}</script>
+<script>/* apply saved theme before paint */try{var t=localStorage.getItem("ol.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var a=localStorage.getItem("ol.accent");if(a==="blue"||a==="glass")document.documentElement.setAttribute("data-accent","blue");if(a==="glass")document.documentElement.setAttribute("data-skin","glass");}catch(e){}</script>
 <script src="../shree.js"></script>
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
@@ -452,7 +452,7 @@ button.wrow{width:100%;text-align:left}
 :root[data-accent="blue"][data-theme="dark"]{
   --bg:#070b14; --bg2:#0e1524; --card:#111a2b; --line:#1d2840; --field:#0c1220; --ink:#e9eef8; --ink2:#c0cadb; --muted:#8792a8; --g-soft:#132242; --glass:rgba(14,21,36,.74);
 }
-.swatches{display:flex;gap:10px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
 .swatch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 6px;border-radius:12px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--muted);border:2px solid transparent}
 .swatch i{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .swatch.on{color:var(--ink);border-color:var(--g1);background:var(--card)}
@@ -473,6 +473,7 @@ button.wrow{width:100%;text-align:left}
 .ccrow .t small{font-size:11.5px;color:var(--muted);font-weight:600}
 .ccrow>b{font-size:14px;font-weight:800}.ccrow>b.ok{color:var(--g1)}
 </style>
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
 <div class="app">
@@ -1516,7 +1517,7 @@ function renderCoach(){
   const key = `${I.y}-${pad(I.m + 1)}`, saved = (LS.get('ol.coach', {}) || {})[key];
   const W2 = saved && saved.words ? saved.words : coachWords(F);
   let html = `<section class="ai-hero">
-    <div class="ai-top"><span class="ai-badge">${ico('sparkle', 14, 2.4)} AI COACH</span><span style="font-size:12px;font-weight:600;opacity:.8">${MONTHS_L[I.m]} review</span></div>
+    <div class="ai-top"><span class="ai-badge">${ico('sparkle', 14, 2.4)} AI Coach</span><span style="font-size:12px;font-weight:600;opacity:.8">${MONTHS_L[I.m]} review</span></div>
     <div class="ai-verdict">${esc(W2.verdict)}</div>
     <div class="ai-tips">${W2.tips.map((t, i) => `<div><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>
     <div class="ai-foot"><span>${saved ? 'Written by AI · ' + new Date(saved.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Based on your ' + F.logged + ' logged day' + (F.logged > 1 ? 's' : '')}</span><button id="coachRun">${ico('sparkle', 13, 2.4)} ${saved ? 'Refresh' : 'Ask AI'}</button></div>
@@ -1586,7 +1587,7 @@ function downloadCSV(list, stem){
 /* ============ SETTINGS ============ */
 function renderSettings(){
   const theme = document.documentElement.getAttribute('data-theme') || 'system';
-  const accent = document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
+  const accent = document.documentElement.getAttribute('data-skin') === 'glass' ? 'glass' : document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
   $('setBody').innerHTML = `
     <div class="group-t">Connection</div>
     <div class="group"><div class="status ${state.aiReady === null ? '' : 'ok'}" style="border-top:0">${state.aiReady === true ? '✓ Connected · AI key found' : state.aiReady === false ? '✓ Connected · basic reader only (no AI key)' : '✓ Connected to your Google Sheet'}<br><span class="muted" style="font-weight:500">URL, PIN, auto-lock, theme and colour are set on the Shree home screen.</span></div></div>
@@ -1608,6 +1609,7 @@ function renderSettings(){
       <div class="swatches" id="sAccent">
         <button class="swatch ${accent === 'green' ? 'on' : ''}" data-a="green"><i style="background:linear-gradient(145deg,#34b388,#06402f)"></i>Green</button>
         <button class="swatch ${accent === 'blue' ? 'on' : ''}" data-a="blue"><i style="background:linear-gradient(145deg,#5aa2ff,#0a2462)"></i>Blue</button>
+        <button class="swatch ${accent === 'glass' ? 'on' : ''}" data-a="glass"><i style="background:linear-gradient(150deg,#ffffff 0%,#c9d8ff 45%,#2c5df2 100%)"></i>Glass</button>
       </div></div>
       <div class="srow"><span>Theme</span>
       <div class="seg" id="sTheme">${['system','light','dark'].map(t => `<button data-t="${t}" class="${theme === t ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div></div>
@@ -2172,7 +2174,9 @@ function paintTheme(){
   document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (d ? '#08100c' : '#f2f5f3'));
 }
 function setAccent(a){
-  if (a === 'blue') document.documentElement.setAttribute('data-accent', 'blue'); else document.documentElement.removeAttribute('data-accent');
+  const r = document.documentElement;
+  if (a === 'blue' || a === 'glass') r.setAttribute('data-accent', 'blue'); else r.removeAttribute('data-accent');
+  if (a === 'glass') r.setAttribute('data-skin', 'glass'); else r.removeAttribute('data-skin');
   try{ localStorage.setItem('ol.accent', a); }catch(e){}
   paintTheme();
 }

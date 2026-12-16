@@ -119,6 +119,7 @@ h2{margin:22px 2px 12px;font-size:13px;font-weight:700;color:var(--muted);text-t
   background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;transition:.25s;z-index:40}
 #toast.show{transform:translateX(-50%);opacity:1;visibility:visible}
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 
@@ -298,8 +299,8 @@ function renderSettings(){
   const theme = document.documentElement.getAttribute('data-theme') || 'system';
   $('sTheme').innerHTML = ['system','light','dark'].map(t => `<button data-t="${t}" class="${t === theme ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
   $('sTheme').querySelectorAll('button').forEach(b => b.onclick = () => { Shree.setTheme(b.dataset.t); renderSettings(); });
-  const acc = document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
-  $('sAccent').innerHTML = ['green','blue'].map(t => `<button data-a="${t}" class="${t === acc ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+  const acc = document.documentElement.getAttribute('data-skin') === 'glass' ? 'glass' : document.documentElement.getAttribute('data-accent') === 'blue' ? 'blue' : 'green';
+  $('sAccent').innerHTML = ['green','blue','glass'].map(t => `<button data-a="${t}" class="${t === acc ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
   $('sAccent').querySelectorAll('button').forEach(b => b.onclick = () => { Shree.setAccent(b.dataset.a); renderSettings(); });
   const c = Shree.cfg();
   $('sName').value = c.name || '';

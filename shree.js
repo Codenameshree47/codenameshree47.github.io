@@ -9,7 +9,7 @@
 
   // theme + colour before the page paints
   var t = get('ol.theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-  if (get('ol.accent') === 'blue') d.setAttribute('data-accent', 'blue');
+  var ac = get('ol.accent'); if (ac === 'blue' || ac === 'glass') d.setAttribute('data-accent', 'blue'); if (ac === 'glass') d.setAttribute('data-skin', 'glass');
 
   function cfg(){ try { return JSON.parse(get('ol.cfg') || '{}') || {}; } catch (e) { return {}; } }
   function saveCfg(c){ set('ol.cfg', JSON.stringify(c)); }
@@ -106,7 +106,8 @@
     document.dispatchEvent(new Event('shree:theme'));
   }
   function setAccent(a){
-    if (a === 'blue') d.setAttribute('data-accent', 'blue'); else d.removeAttribute('data-accent');
+    if (a === 'blue' || a === 'glass') d.setAttribute('data-accent', 'blue'); else d.removeAttribute('data-accent');
+    if (a === 'glass') d.setAttribute('data-skin', 'glass'); else d.removeAttribute('data-skin');
     set('ol.accent', a);
     document.dispatchEvent(new Event('shree:theme'));
   }
