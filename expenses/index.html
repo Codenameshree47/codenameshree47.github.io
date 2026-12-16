@@ -319,7 +319,11 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .hero-stats button em{display:none;font-style:normal;font-size:12px;font-weight:700;margin-top:2px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.2);width:max-content}
 .hero-stats button.add b{display:none}
 .hero-stats button.add em{display:inline-block}
-.hero-borrow{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;opacity:.85}
+.hero-borrow{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-top:10px;padding:5px 10px;border-radius:9px;font-size:12px;font-weight:700;color:#3d2a00;background:linear-gradient(180deg,#ffd27a,#f2b544);box-shadow:0 4px 10px rgba(120,80,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+/* hero money signals: red = overspent, amber = borrowed (readable on every colour) */
+.hero-stats .neg span{opacity:1;color:#fff;background:#e5484d;width:max-content;padding:1px 7px;border-radius:6px;font-weight:700}
+.hero-stats .neg b{color:#ffc4be}
+.hero-stats .pos b{color:#c9ffe4}
 .row .a b.inc{color:var(--g1)}
 .row .a b.bor{color:var(--amber)}
 .kindseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg2);margin-bottom:14px}
@@ -1074,6 +1078,8 @@ function renderHome(){
   $('hEarn').textContent = earned ? fmt(earned) : '—';
   $('hSaved').textContent = earned ? (saved < 0 ? '−' : '') + fmt(Math.abs(saved)) : '—';
   $('hSavedLbl').textContent = earned ? (saved < 0 ? 'Overspent' : `Saved · ${Math.round(saved / earned * 100)}%`) : 'Saved';
+  $('hSaved').parentElement.classList.toggle('neg', !!earned && saved < 0);
+  $('hSaved').parentElement.classList.toggle('pos', !!earned && saved > 0);
   $('hEarnBox').classList.toggle('add', !earned);
   $('hBorrow').classList.toggle('hide', !borrowed);
   $('hBorrow').innerHTML = `${ico('loan', 14, 2.2)} Borrowed ${fmt(borrowed)} — not counted as earnings`;
