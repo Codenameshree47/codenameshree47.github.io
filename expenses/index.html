@@ -309,6 +309,25 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 /* type bar (Home) */
 .typebar{display:flex;align-items:center;gap:12px;width:100%;height:56px;margin-top:14px;padding:0 16px 0 8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;transition:transform .15s}
 .typebar:active{transform:scale(.985)}
+/* type bar docked just above the mic (Home only) */
+.typebar.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 124px);width:calc(100% - 28px);max-width:492px;height:50px;margin:0;z-index:14;
+  background:var(--glass,var(--card));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.typebar.dock:active{transform:translateX(-50%) scale(.985)}
+.typebar.dock .kb{width:36px;height:36px}
+body.docked .app{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
+/* credit cards side by side */
+#ccBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+#ccBox:empty{display:none}
+#ccBox .cc{margin:0;flex-direction:column;align-items:stretch;gap:10px;padding:13px 14px}
+#ccBox .cc .top{display:flex;align-items:center;gap:8px;min-width:0;min-height:32px}
+#ccBox .cc .chipi{width:30px;height:20px;border-radius:6px}
+#ccBox .cc .chipi::after{left:5px;top:6px;width:8px;height:6px}
+#ccBox .cc .top small{flex:1;min-width:0;font-size:12px;color:var(--muted);font-weight:700;line-height:1.25}
+#ccBox .cc .t b{display:block;font-size:17px}
+#ccBox .cc .t span{white-space:normal;line-height:1.35;margin-top:2px}
+#ccBox .cc button{height:32px;width:100%;padding:0}
+.hero-today,.hero-borrow{cursor:pointer}
+.hero-today:active,.hero-borrow:active{transform:scale(.96)}
 .typebar .kb{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--g-soft);color:var(--g2);flex:none}
 :root[data-theme="dark"] .typebar .kb{color:var(--mint)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .typebar .kb{color:var(--mint)}}
@@ -494,7 +513,7 @@ button.wrow{width:100%;text-align:left}
 
     <section class="hero">
       <div class="hero-top">
-        <span class="hero-lbl"><span id="heroLbl">This month</span><span class="trial hide" id="trial">Dec trial</span></span>
+        <span class="hero-lbl"><span id="heroLbl">This month</span></span>
         <div class="hero-nav"><button id="hPrev" aria-label="Previous month"></button><button id="hNext" aria-label="Next month"></button></div>
       </div>
       <div class="hero-amt num"><span class="cur">OMR</span><span class="big" id="heroBig">0</span><span class="dec" id="heroDec">.000</span><span class="hero-today" id="heroToday"><small>Today</small><b id="hToday">0.000</b></span></div>
@@ -507,11 +526,9 @@ button.wrow{width:100%;text-align:left}
       <div class="hero-borrow hide" id="hBorrow"></div>
     </section>
 
-    <button class="typebar" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
+    <section class="card" id="homeDonut"></section>
 
     <section id="ccBox"></section>
-
-    <section class="card" id="homeDonut"></section>
 
     <div class="sec-head"><h3>Recent</h3><button class="link" id="seeAll">See all</button></div>
     <section class="card list" id="recent"></section>
@@ -552,6 +569,7 @@ button.wrow{width:100%;text-align:left}
 </div>
 
 <!-- tab bar -->
+<button class="typebar dock" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
 <nav class="tabbar">
   <button class="tab on" data-tab="home"><span data-ico="home2"></span>Home</button>
   <button class="tab" data-tab="activity"><span data-ico="list"></span>Activity</button>
@@ -1052,7 +1070,6 @@ function donutHtml(list, total, opts){
 function renderHome(){
   paintGreet();
   $('hname').textContent = cfg.name ? cfg.name : 'Welcome';
-  $('trial').classList.toggle('hide', !(todayStr() < '2027-01-01'));
   const [a, b] = monthRange(state.hy, state.hm);
   const isCur = todayStr().slice(0, 7) === a.slice(0, 7);
   $('heroLbl').textContent = isCur ? 'Spent this month' : `Spent in ${MONTHS_L[state.hm]} ${state.hy}`;
@@ -1642,8 +1659,8 @@ function renderCC(){
   box.innerHTML = credit.map(c => {
     const out = cardOutstanding(c.name);
     const month = sum(spendIn(a, b).filter(e => payLabel(e.payment) === c.name));
-    return `<div class="cc" data-ccinfo="${esc(c.name)}"><span class="chipi" style="background:linear-gradient(135deg,${c.color},${c.color}aa)"></span>
-      <div class="t"><small>${esc(c.name)}</small><b class="num ${out > 0 ? '' : 'muted'}">OMR ${fmt(Math.max(out, 0))}</b>
+    return `<div class="cc" data-ccinfo="${esc(c.name)}"><div class="top"><span class="chipi" style="background:linear-gradient(135deg,${c.color},${c.color}aa)"></span><small>${esc(c.name)}</small></div>
+      <div class="t"><b class="num ${out > 0 ? '' : 'muted'}">OMR ${fmt(Math.max(out, 0))}</b>
         <span>Outstanding · ${month ? `${fmt(month)} this month` : 'nothing this month'}${out < 0 ? ` · ${fmt(-out)} paid in advance` : ''}</span></div>
       <button data-paycc="${esc(c.name)}">Pay bill</button></div>`;
   }).join('');
@@ -2194,6 +2211,7 @@ function go(tab){
   if (tab === 'settings' && state.tab !== 'settings') cardDraft = null;
   state.tab = tab;
   ['home','activity','insights','settings'].forEach(t => $('v-' + t).classList.toggle('hide', t !== tab));
+  $('typeBar').classList.toggle('hide', tab !== 'home'); document.body.classList.toggle('docked', tab === 'home');
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   render();
@@ -2209,6 +2227,8 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.ta
 $('fab').innerHTML = ico('mic', 28, 2.2);
 $('fab').onclick = () => openCapture('voice');
 $('typeBar').onclick = () => openCapture('type');
+$('heroToday').onclick = () => { const t = todayStr(); Object.assign(state.act, { cat: '', q: '', kind: 'all', preset: 'custom', from: t, to: t }); $('q').value = ''; go('activity'); };
+$('hBorrow').onclick = () => { const [a, b] = monthRange(state.hy, state.hm); Object.assign(state.act, { cat: 'Borrowed', q: '', kind: 'income', preset: 'custom', from: a, to: b }); $('q').value = ''; go('activity'); };
 $('hEarnBox').onclick = () => openCapture('type', 'income');
 document.querySelectorAll('[data-ico]').forEach(s => s.innerHTML = ico(s.dataset.ico, 22));
 $('icoKb').innerHTML = ico('kb', 20); $('icoSearch').innerHTML = ico('search', 18); $('icoCal').innerHTML = ico('cal', 16); $('icoSort').innerHTML = ico('sort', 16); $('qClear').innerHTML = ico('x', 16);

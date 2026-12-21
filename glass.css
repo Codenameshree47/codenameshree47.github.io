@@ -116,6 +116,8 @@
 :root[data-skin="glass"][data-page="ledger"] :is(.kpi,.cc,.pv,.composer,.typebar,.cclist){border-radius:14px}
 :root[data-skin="glass"][data-page="ledger"] :is(.search,.btn,.row,.row-wrap,.ccstats div,.iconbtn,.ctile,.homeBig){border-radius:12px}
 :root[data-skin="glass"][data-page="ledger"] :is(.chip,.swatch){border-radius:10px}
+:root[data-skin="glass"][data-page="ledger"] .chip.on{color:#fff;background:var(--gx-gloss);border-color:transparent;box-shadow:0 6px 14px rgba(var(--t-rgb),.3),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-skin="glass"][data-page="ledger"] .chip.on .sw{box-shadow:0 0 0 1.5px #fff}
 :root[data-skin="glass"][data-page="ledger"] .row{background:transparent}
 :root[data-skin="glass"][data-page="ledger"] :is(.hero,.ai-hero,.welcome){border-radius:20px;border:1px solid rgba(255,255,255,.35);background:var(--gx-hero);
   box-shadow:0 18px 40px rgba(var(--t-rgb),.30),inset 0 1px 0 rgba(255,255,255,.45)}
