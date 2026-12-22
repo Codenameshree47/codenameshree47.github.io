@@ -210,6 +210,18 @@ a.iconbtn{text-decoration:none}
 .btn.primary{color:#fff;border:0;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 8px 20px rgba(var(--glow-rgb),.32),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn.danger{color:var(--red);background:var(--red-soft);border-color:transparent}
 .btn.block{width:100%}
+/* save feedback: spinner while the Sheet is updating, green tick when done, shake if it failed */
+.spin{width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet.saving .pv{opacity:.55;pointer-events:none;transition:opacity .2s}
+.sheet.saving .row-btns .btn{pointer-events:none}
+.sheet.saving .btn.danger{opacity:.4}
+:root .btn.primary.saved,:root[data-skin][data-page] .btn.primary.saved{background:#15803d;box-shadow:0 8px 20px rgba(21,128,61,.35)}
+.btn.saved svg path{stroke-dasharray:24;animation:tick .3s ease-out both}
+@keyframes tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.btn.failed{animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion: reduce){.btn.failed,.btn.saved svg path{animation:none}.spin{animation-duration:1.6s}}
 
 /* ---------- settings ---------- */
 .group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
@@ -1714,8 +1726,7 @@ function openPayCard(name, entry){
     if (entry){
       if (entry._pending){ toast('Wait until it has synced'); return; }
       const item = { id: entry.id, kind: 'transfer', amount, date, payment: card, category: 'Card payment', description: 'Card bill paid' };
-      try{ const j = await api('update', { item }); Object.assign(entry, j.item); saveCache(); closeSheet(s); render(); toast('Payment updated'); }
-      catch(err){ toast(isNetErr(err) ? 'You are offline — try again later' : err.message); }
+      if (await saveWithFeedback(s, s.querySelector('#ccSave'), async () => { const j = await api('update', { item }, 30000); Object.assign(entry, j.item); saveCache(); render(); })) toast('Payment updated');
       return;
     }
     const item = { id: uid(), kind: 'transfer', amount, date, payment: card, category: 'Card payment', description: 'Card bill paid', source: 'app' };
@@ -1796,6 +1807,23 @@ function openSheet(html){
   s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) closeSheet(s); });
   document.body.appendChild(s); return s;
 }
+// Runs a save while the button shows Saving… → Saved ✓ (or shakes and comes back if it failed)
+async function saveWithFeedback(s, btn, work){
+  const sheet = s.querySelector('.sheet'), label = btn.innerHTML;
+  if (sheet.classList.contains('saving')) return false;
+  if (document.activeElement) document.activeElement.blur();
+  $('toast').classList.remove('show');
+  sheet.classList.add('saving'); btn.classList.remove('failed'); btn.setAttribute('aria-busy', 'true');
+  btn.innerHTML = '<span class="spin"></span> Saving…';
+  try{ await work(); }
+  catch(err){
+    sheet.classList.remove('saving'); btn.removeAttribute('aria-busy'); btn.innerHTML = label; btn.classList.add('failed');
+    toast(err.message === 'TIMEOUT' ? 'No reply from your Sheet — tap Save again' : isNetErr(err) ? 'You are offline — try again later' : err.message); return false;
+  }
+  btn.removeAttribute('aria-busy'); btn.classList.add('saved'); btn.innerHTML = ico('check', 20, 3) + ' Saved';
+  await new Promise(ok => setTimeout(ok, 650));
+  closeSheet(s); return true;
+}
 function closeSheet(s){ if (s && s.parentNode){ if (s._onclose) s._onclose(); s.remove(); } }
 
 function catOptions(sel, kind){ return (kind ? catsOf(kind) : state.categories).map(c => `<option ${c.name === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join(''); }
@@ -1841,8 +1869,7 @@ function openEdit(id){
       description: s.querySelector('#eDesc').value.trim(), date: s.querySelector('#eDate').value, payment: kind === 'income' ? '' : pay };
     if (!(item.amount > 0)){ toast('Amount must be more than 0'); return; }
     if (e._pending){ toast('Wait until it has synced'); return; }
-    try{ const j = await api('update', { item }); Object.assign(e, j.item); saveCache(); closeSheet(s); render(); toast('Updated'); }
-    catch(err){ toast(isNetErr(err) ? 'You are offline — try again later' : err.message); }
+    if (await saveWithFeedback(s, s.querySelector('#eSave'), async () => { const j = await api('update', { item }, 30000); Object.assign(e, j.item); saveCache(); render(); })) toast('Updated');
   };
 }
 
