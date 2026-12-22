@@ -340,6 +340,12 @@ body.docked .app{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 #ccBox .cc button{height:32px;width:100%;padding:0}
 .hero-today,.hero-borrow{cursor:pointer}
 .hero-today:active,.hero-borrow:active{transform:scale(.96)}
+/* content fades and blurs out behind the type bar + tabs */
+.veil{position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + 126px);z-index:13;pointer-events:none}
+body.docked .veil{height:calc(env(safe-area-inset-bottom) + 222px)}
+.veil::before,.veil::after{content:"";position:absolute;inset:0}
+.veil::before{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to top,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(to top,#000 calc(100% - 60px),transparent)}
+.veil::after{background:var(--bg);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.7) calc(100% - 60px),transparent);mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.7) calc(100% - 60px),transparent)}
 .typebar .kb{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--g-soft);color:var(--g2);flex:none}
 :root[data-theme="dark"] .typebar .kb{color:var(--mint)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .typebar .kb{color:var(--mint)}}
@@ -581,6 +587,7 @@ button.wrow{width:100%;text-align:left}
 </div>
 
 <!-- tab bar -->
+<div class="veil" aria-hidden="true"></div>
 <button class="typebar dock" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
 <nav class="tabbar">
   <button class="tab on" data-tab="home"><span data-ico="home2"></span>Home</button>
